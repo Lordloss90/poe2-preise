@@ -66,6 +66,11 @@ button.tag:hover { color:var(--gold); }
 .dgrid h4 { margin:10px 0 2px; font-size:13px; color:var(--muted); font-weight:500; }
 .dgrid p { margin:0; } .dgrid ul { margin:0; padding-left:18px; }
 .spiel { color:#a9b6e6; font-size:14px; }
+.liste { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:var(--panel2); }
+.liste summary { padding:9px 12px; cursor:pointer; color:var(--gold); }
+.liste > div { padding:0 12px 10px; }
+.liste dl { margin:8px 0; } .liste dl > div { display:grid; grid-template-columns:165px 1fr; gap:2px 12px; padding:5px 0; border-top:1px solid var(--line); }
+.liste dt { color:#a9b6e6; } .liste dd { margin:0; }
 .p { font-weight:650; white-space:nowrap; } .u1 { color:var(--muted); font-weight:400; font-size:13px; } .cur { width:1.45em; height:1.45em; object-fit:contain; vertical-align:-.36em; }
 .auf-t { color:var(--good); } .ab-t { color:var(--bad); }
 .trend { display:flex; gap:6px; align-items:center; justify-content:flex-end; font-size:13px; white-space:nowrap; }
@@ -98,7 +103,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   .kacheln { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); }
   .controls { position:static; } input[type=search] { width:100%; }
   .row { grid-template-columns:30px 52px 1fr auto; } .row .wo, .row .dr, .row .tr, .row.kopf { display:none; }
-  .detail { padding-left:14px; } .dgrid { grid-template-columns:1fr; } .bossgrid, .grid { grid-template-columns:1fr; }
+  .detail { padding-left:14px; } .liste dl > div { grid-template-columns:1fr; } .dgrid { grid-template-columns:1fr; } .bossgrid, .grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -166,7 +171,7 @@ for (const i of ITEMS) {
     if (t) i.t = t;
     if (i.u && i.pl.some(l => RUNE.test(l.b))) i.tags.push('Runeforge');
   }
-  i.such = [i.n, i.base, i.g, i.wo, i.de, (i.teuer||[]).join(' '), i.tags.join(' '), (i.txt||[]).join(' '), (i.drops||[]).map(d => d.q).join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' ').toLowerCase();
+  i.such = [i.n, i.base, i.g, i.wo, i.de, (i.teuer||[]).join(' '), i.tags.join(' '), (i.txt||[]).join(' '), (i.liste?.z||[]).flat().join(' '), (i.drops||[]).map(d => d.q).join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' ').toLowerCase();
 }
 const nachId = new Map(ITEMS.map(i => [i.id, i]));
 
@@ -226,6 +231,7 @@ function details(i) {
   const a = [], b = [];
   if (i.de) a.push(`<h4>Funktion</h4><p>${esc(i.de)}</p>`);
   if (i.txt?.length) a.push(`<h4>Spieltext</h4><p class="spiel">${i.txt.map(esc).join('<br>')}</p>`);
+  if (i.liste) a.push(`<details class="liste"><summary>${esc(i.liste.t)}</summary><div><p class="small">${esc(i.liste.i)}</p><dl>${i.liste.z.map(([n, w]) => `<div><dt>${esc(n)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl><p class="small muted">Quellen: ${i.liste.s.map(link).join(' · ')}</p></div></details>`);
   if (i.hinweis?.length) a.push(`<h4>Gut zu wissen</h4><ul>${i.hinweis.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`);
   if (!i.de && !i.txt?.length) a.push('<h4>Funktion</h4><p class="muted">Noch nicht beschrieben.</p>');
   b.push(`<h4>Fundort</h4><p>${wo(i) ? esc(wo(i)) : '<span class="muted">Noch nicht recherchiert.</span>'}</p>`);
