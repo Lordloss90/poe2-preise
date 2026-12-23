@@ -1,0 +1,52 @@
+# Holt stuendlich die Preise von poe.ninja und stellt die Seite online.
+# Von Hand: Reiter "Actions" > "Preise aktualisieren" > "Run workflow".
+name: Preise aktualisieren
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Preise holen
+        shell: powershell
+        run: |
+          # Schlaegt der Abruf fehl, bricht der Lauf ab und die letzte Fassung bleibt online.
+          ./tools/update-preise.ps1 -Force
+          if ($LASTEXITCODE) { exit 1 }
+          $p = [IO.File]::ReadAllText("$PWD\data\prices.js").Trim()
+          $d = $p.Substring(14).TrimEnd(';') | ConvertFrom-Json
+          if (@($d.failed).Count -gt 2) { throw "Zu viele Kategorien fehlen: $($d.failed -join ', ')" }
+      - name: Seite zusammenstellen
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory _site\data | Out-Null
+          Copy-Item index.html _site
+          Copy-Item data\items.js, data\prices.js _site\data
+          Copy-Item -Recurse data\icons _site\data\icons
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

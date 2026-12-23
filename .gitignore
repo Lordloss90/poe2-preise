@@ -1,0 +1,14 @@
+# Nur was die Online-Seite braucht, alles andere bleibt auf dem PC.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/index.html
+!/data/
+/data/*
+!/data/items.js
+!/data/icons/
+!/tools/
+/tools/*
+!/tools/update-preise.ps1
+!/tools/fenster.ps1
