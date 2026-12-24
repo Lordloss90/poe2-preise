@@ -70,7 +70,8 @@ button.tag:hover { color:var(--gold); }
 .liste summary { padding:9px 12px; cursor:pointer; color:var(--gold); }
 .liste > div { padding:0 12px 10px; }
 .liste dl { margin:8px 0; } .liste dl > div { display:grid; grid-template-columns:165px 1fr; gap:2px 12px; padding:5px 0; border-top:1px solid var(--line); }
-.liste dt { color:#a9b6e6; } .liste dd { margin:0; }
+.liste dt { color:#a9b6e6; } .liste dd { margin:0; white-space:pre-line; } .liste dl > .voll { grid-template-columns:1fr; } .liste h4 { margin:14px 0 4px; color:var(--gold); font-size:14px; }
+.liste [hidden] { display:none !important; } .liste .lfilter { width:100%; max-width:340px; margin:4px 0; }
 .p { font-weight:650; white-space:nowrap; } .u1 { color:var(--muted); font-weight:400; font-size:13px; } .cur { width:1.45em; height:1.45em; object-fit:contain; vertical-align:-.36em; }
 .auf-t { color:var(--good); } .ab-t { color:var(--bad); }
 .trend { display:flex; gap:6px; align-items:center; justify-content:flex-end; font-size:13px; white-space:nowrap; }
@@ -171,7 +172,7 @@ for (const i of ITEMS) {
     if (t) i.t = t;
     if (i.u && i.pl.some(l => RUNE.test(l.b))) i.tags.push('Runeforge');
   }
-  i.such = [i.n, i.base, i.g, i.wo, i.de, (i.teuer||[]).join(' '), i.tags.join(' '), (i.txt||[]).join(' '), (i.liste?.z||[]).flat().join(' '), (i.drops||[]).map(d => d.q).join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' ').toLowerCase();
+  i.such = [i.n, i.base, i.g, i.wo, i.de, (i.teuer||[]).join(' '), i.tags.join(' '), (i.txt||[]).join(' '), [].concat(i.liste||[]).map(l => l.k === 2 ? '' : l.k ? l.z.filter(z => Array.isArray(z) && z.length > 1).map(z => z[0] + ' ' + (z[3] || '')).join(' ') : l.z.flat().join(' ')).join(' '), (i.drops||[]).map(d => d.q).join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' ').toLowerCase();
 }
 const nachId = new Map(ITEMS.map(i => [i.id, i]));
 
@@ -182,7 +183,7 @@ if (!TABS.some(t => t[0] === S.tab)) S.tab = 'craft';
 /* ---------- Darstellung ---------- */
 const zahl = n => n >= 100 ? Math.round(n).toLocaleString('de-DE') : n >= 10 ? n.toLocaleString('de-DE',{maximumFractionDigits:1}) : n.toLocaleString('de-DE',{maximumSignificantDigits:2});
 const ORB = {div:['divine-orb','Divine Orb'], chaos:['chaos-orb','Chaos Orb'], ex:['exalted-orb','Exalted Orb']};
-const bild = f => window.ICONS?.[f] ?? 'data/icons/' + f; // ICONS gibt es nur in der Einzel-HTML zum Verschicken
+const bild = f => 'data/icons/' + f;
 const cur = e => `<img class="cur" src="${bild(ORB[e][0] + '.webp')}" alt="${ORB[e][1]}" title="${ORB[e][1]}">`;
 function preis(p) {
   if (p == null) return '<span class="u1">kein Preis</span>';
@@ -231,7 +232,12 @@ function details(i) {
   const a = [], b = [];
   if (i.de) a.push(`<h4>Funktion</h4><p>${esc(i.de)}</p>`);
   if (i.txt?.length) a.push(`<h4>Spieltext</h4><p class="spiel">${i.txt.map(esc).join('<br>')}</p>`);
-  if (i.liste) a.push(`<details class="liste"><summary>${esc(i.liste.t)}</summary><div><p class="small">${esc(i.liste.i)}</p><dl>${i.liste.z.map(([n, w, x]) => `<div><dt>${esc(n)}</dt><dd>${esc(w)}${x ? `<div class="small muted">${esc(x)}</div>` : ''}</dd></div>`).join('')}</dl><p class="small muted">Quellen: ${i.liste.s.map(link).join(' · ')}</p></div></details>`);
+  for (const l of [].concat(i.liste || [])) a.push(`<details class="liste"><summary>${esc(l.t)}</summary><div><p class="small">${esc(l.i)}</p>${l.z.length > 24 ? '<input type="search" class="lfilter" placeholder="In dieser Liste suchen…" aria-label="In dieser Liste suchen">' : ''}<dl>${l.z.map(z => {
+    if (typeof z === 'string') return `<div class="voll"><dd>${esc(z)}</dd></div>`;
+    if (z.length === 1) return `<h4>${esc(z[0])}</h4>`;
+    const [n, w, x, tag] = z, dd = `<dd>${esc(w)}${x ? `<div class="small muted">${esc(x)}</div>` : ''}</dd>`;
+    return n ? `<div><dt>${esc(n)}${tag ? `<div class="small muted">${esc(tag)}</div>` : ''}</dt>${dd}</div>` : `<div class="voll">${dd}</div>`;
+  }).join('')}</dl><p class="small muted">Quellen: ${l.s.map(link).join(' · ')}</p></div></details>`);
   if (i.hinweis?.length) a.push(`<h4>Gut zu wissen</h4><ul>${i.hinweis.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`);
   if (!i.de && !i.txt?.length) a.push('<h4>Funktion</h4><p class="muted">Noch nicht beschrieben.</p>');
   b.push(`<h4>Fundort</h4><p>${wo(i) ? esc(wo(i)) : '<span class="muted">Noch nicht recherchiert.</span>'}</p>`);
@@ -359,6 +365,14 @@ document.addEventListener('click', e => {
   const t = document.createElement('template'); t.innerHTML = (S.ansicht === 'karten' ? karte : zeile)(nachId.get(id)).trim();
   const neu = t.content.firstChild, fokus = el.contains(document.activeElement); el.replaceWith(neu); if (fokus) neu.querySelector('.nm').focus({preventScroll:true});
 });
+document.addEventListener('input', e => {
+  if (!e.target.matches('.lfilter')) return;
+  const w = e.target.value.toLowerCase().split(/\s+/).filter(Boolean), dl = e.target.parentNode.querySelector('dl'); let kopf = null, n = 0;
+  for (const d of [...dl.children, null]) {
+    if (!d || d.tagName === 'H4') { if (kopf) kopf.hidden = !n; kopf = d; n = 0; continue; }
+    const t = ((kopf ? kopf.textContent + ' ' : '') + d.textContent).toLowerCase(); d.hidden = !w.every(x => t.includes(x)); if (!d.hidden) n++;
+  }
+});
 let warte; $('#q').addEventListener('input', () => { clearTimeout(warte); warte = setTimeout(() => {
   const neu = $('#q').value.trim().toLowerCase();
   // Eine neue Suche geht ueber alle Reiter, beim Leeren geht es zurueck.
@@ -375,7 +389,7 @@ new IntersectionObserver(x => { if (x[0].isIntersecting) mehr(); }, {rootMargin:
 document.querySelectorAll('[data-orb]').forEach(b => { b.innerHTML = cur(b.dataset.orb); });
 const std = P.updated ? (Date.now() - new Date(P.updated)) / 36e5 : null;
 $('#stand').innerHTML = std == null ? `<span class="warn">Keine Preise geladen. ${location.protocol === 'file:' ? 'Starte die Seite über Start.bat.' : 'Lade die Seite in ein paar Minuten neu.'}</span>`
-  : `${esc(P.league)} · Preise vom ${new Date(P.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}${P.rates ? ` · 1 ${cur('div')} = ${zahl(P.rates.chaos)} ${cur('chaos')} = ${zahl(P.rates.exalted)} ${cur('ex')}` : ''}${std > 24 ? ' · <span class="warn">älter als ein Tag' + (window.ICONS || location.protocol !== 'file:' ? '' : ', Start.bat holt neue') + '</span>' : ''}`;
+  : `${esc(P.league)} · Preise vom ${new Date(P.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}${P.rates ? ` · 1 ${cur('div')} = ${zahl(P.rates.chaos)} ${cur('chaos')} = ${zahl(P.rates.exalted)} ${cur('ex')}` : ''}${std > 24 ? ' · <span class="warn">älter als ein Tag' + (location.protocol !== 'file:' ? '' : ', Start.bat holt neue') + '</span>' : ''}`;
 zeichne();
 </script>
 </body>
