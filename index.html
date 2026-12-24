@@ -231,7 +231,7 @@ function details(i) {
   const a = [], b = [];
   if (i.de) a.push(`<h4>Funktion</h4><p>${esc(i.de)}</p>`);
   if (i.txt?.length) a.push(`<h4>Spieltext</h4><p class="spiel">${i.txt.map(esc).join('<br>')}</p>`);
-  if (i.liste) a.push(`<details class="liste"><summary>${esc(i.liste.t)}</summary><div><p class="small">${esc(i.liste.i)}</p><dl>${i.liste.z.map(([n, w]) => `<div><dt>${esc(n)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl><p class="small muted">Quellen: ${i.liste.s.map(link).join(' · ')}</p></div></details>`);
+  if (i.liste) a.push(`<details class="liste"><summary>${esc(i.liste.t)}</summary><div><p class="small">${esc(i.liste.i)}</p><dl>${i.liste.z.map(([n, w, x]) => `<div><dt>${esc(n)}</dt><dd>${esc(w)}${x ? `<div class="small muted">${esc(x)}</div>` : ''}</dd></div>`).join('')}</dl><p class="small muted">Quellen: ${i.liste.s.map(link).join(' · ')}</p></div></details>`);
   if (i.hinweis?.length) a.push(`<h4>Gut zu wissen</h4><ul>${i.hinweis.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`);
   if (!i.de && !i.txt?.length) a.push('<h4>Funktion</h4><p class="muted">Noch nicht beschrieben.</p>');
   b.push(`<h4>Fundort</h4><p>${wo(i) ? esc(wo(i)) : '<span class="muted">Noch nicht recherchiert.</span>'}</p>`);
