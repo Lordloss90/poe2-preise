@@ -3,7 +3,9 @@
 name: Preise aktualisieren
 on:
   schedule:
-    - cron: '17 * * * *'
+    # GitHub laesst viele geplante Laeufe aus, daher vier Versuche pro Stunde.
+    # Der Job "pruefen" sorgt dafuer, dass trotzdem hoechstens etwa stuendlich abgerufen wird.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,7 +15,29 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      noetig: ${{ steps.alter.outputs.noetig }}
+    steps:
+      - id: alter
+        env:
+          ANLASS: ${{ github.event_name }}
+        run: |
+          noetig=true
+          if [ "$ANLASS" = schedule ]; then
+            stand=$(curl -sf --max-time 30 "https://lordloss90.github.io/poe2-preise/data/prices.js?t=$(date +%s)" | grep -oE '"updated": *"[0-9TZ:.-]+"' | head -1 | cut -d'"' -f4 || true)
+            alt=$(date -d "$stand" +%s 2>/dev/null || echo 0)
+            [ -n "$stand" ] || alt=0
+            minuten=$(( ($(date +%s) - alt) / 60 ))
+            echo "Preise online: ${stand:-unbekannt}, $minuten Minuten alt"
+            if [ "$minuten" -lt 50 ]; then noetig=false; fi
+          fi
+          echo "noetig=$noetig" >> "$GITHUB_OUTPUT"
   bauen:
+    needs: pruefen
+    if: needs.pruefen.outputs.noetig == 'true'
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -31,8 +55,16 @@ jobs:
         shell: powershell
         run: |
           New-Item -ItemType Directory _site\data | Out-Null
-          Copy-Item index.html _site
           Copy-Item data\items.js, data\prices.js _site\data
+          # Adresse aendert sich mit dem Inhalt, sonst zeigt der Browser bis zu 10 Minuten alte Daten.
+          $html = [IO.File]::ReadAllText("$PWD\index.html")
+          foreach ($n in 'items.js', 'prices.js') {
+            $v = (Get-FileHash "data\$n").Hash.Substring(0, 10).ToLower()
+            $neu = $html.Replace("src=`"data/$n`"", "src=`"data/$n`?v=$v`"")
+            if ($neu -eq $html) { throw "Einbindung von $n nicht gefunden" }
+            $html = $neu
+          }
+          [IO.File]::WriteAllText("$PWD\_site\index.html", $html)
           Copy-Item -Recurse data\icons _site\data\icons
       - uses: actions/upload-pages-artifact@v5
         with:
