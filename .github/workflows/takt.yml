@@ -1,0 +1,37 @@
+# Taktgeber: GitHub laesst die meisten geplanten Laeufe aus (24./25.12.2026: Luecken von 4 bis 7 Stunden).
+# Darum wartet dieser Lauf 55 Minuten, startet das Preis-Update und danach sich selbst neu.
+# Die Wartezeit steht in den Repo-Einstellungen: Settings > Environments > takt > Wait timer = 55.
+# Waehrend des Wartens laeuft kein Rechner.
+name: Taktgeber
+on:
+  workflow_dispatch:
+  schedule:
+    # Startet die Kette neu, falls sie einmal abreisst.
+    - cron: '13 */3 * * *'
+permissions:
+  actions: write
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: takt
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wartezeit pruefen, Update und naechsten Takt starten
+        run: |
+          start=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)
+          minuten=$(( ($(date +%s) - $(date -d "$start" +%s)) / 60 ))
+          echo "Gewartet: $minuten Minuten"
+          # Ohne eingerichtete Wartezeit wuerde sich der Lauf sonst pausenlos selbst starten.
+          if [ "$minuten" -lt 20 ]; then
+            echo "::warning::Keine Wartezeit eingerichtet (Settings > Environments > takt > Wait timer = 55). Kette endet hier."
+            exit 0
+          fi
+          gh workflow run preise.yml --ref main -f automatisch=true
+          # Es soll nur eine Kette geben: Wartet schon ein neuerer Lauf, macht der weiter.
+          neuer=$(gh api "repos/$GH_REPO/actions/workflows/takt.yml/runs?per_page=30" \
+            -q "[.workflow_runs[] | select(.run_number > $GITHUB_RUN_NUMBER and .status != \"completed\")] | length")
+          if [ "$neuer" -gt 0 ]; then echo "Ein neuerer Takt laeuft schon."; exit 0; fi
+          gh workflow run takt.yml --ref main

@@ -14,11 +14,16 @@ if (-not $Force -and (Test-Path $out)) {
   if ($age -lt 60) { Write-Host ("Preise sind {0:N0} Minuten alt, kein neuer Abruf noetig." -f $age); exit 0 }
 }
 
+# Drei Versuche, damit ein kurzer Aussetzer keine Kategorie kostet.
 function Get-Json([string]$url) {
-  $wc = New-Object System.Net.WebClient
-  $wc.Encoding = [System.Text.Encoding]::UTF8
-  $wc.Headers.Add("User-Agent", "poe2-item-reference/1.0 (personal tool)")
-  try { return ($wc.DownloadString($url) | ConvertFrom-Json) } finally { $wc.Dispose() }
+  for ($versuch = 1; ; $versuch++) {
+    $wc = New-Object System.Net.WebClient
+    $wc.Encoding = [System.Text.Encoding]::UTF8
+    $wc.Headers.Add("User-Agent", "poe2-item-reference/1.0 (personal tool)")
+    try { return ($wc.DownloadString($url) | ConvertFrom-Json) }
+    catch { if ($versuch -ge 3) { throw }; Start-Sleep -Seconds (5 * $versuch) }
+    finally { $wc.Dispose() }
+  }
 }
 
 $api = "https://poe.ninja/poe2/api/economy"

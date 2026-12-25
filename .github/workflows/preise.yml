@@ -1,12 +1,18 @@
-# Holt stuendlich die Preise von poe.ninja und stellt die Seite online.
+# Holt stuendlich die Preise von poe.ninja, stellt die Seite online und legt taeglich einen Stand
+# fuer den Preisverlauf im Branch "verlauf" ab. Den Takt gibt takt.yml vor.
 # Von Hand: Reiter "Actions" > "Preise aktualisieren" > "Run workflow".
 name: Preise aktualisieren
 on:
   schedule:
-    # GitHub laesst viele geplante Laeufe aus, daher vier Versuche pro Stunde.
+    # Nur Reserve, falls der Taktgeber (takt.yml) steht: GitHub laesst die meisten geplanten Laeufe aus.
     # Der Job "pruefen" sorgt dafuer, dass trotzdem hoechstens etwa stuendlich abgerufen wird.
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      automatisch:
+        description: Nur aktualisieren, wenn die Preise aelter als 50 Minuten sind
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -24,9 +30,10 @@ jobs:
       - id: alter
         env:
           ANLASS: ${{ github.event_name }}
+          AUTOMATISCH: ${{ inputs.automatisch }}
         run: |
           noetig=true
-          if [ "$ANLASS" = schedule ]; then
+          if [ "$ANLASS" = schedule ] || [ "$AUTOMATISCH" = true ]; then
             stand=$(curl -sf --max-time 30 "https://lordloss90.github.io/poe2-preise/data/prices.js?t=$(date +%s)" | grep -oE '"updated": *"[0-9TZ:.-]+"' | head -1 | cut -d'"' -f4 || true)
             alt=$(date -d "$stand" +%s 2>/dev/null || echo 0)
             [ -n "$stand" ] || alt=0
@@ -66,6 +73,11 @@ jobs:
           }
           [IO.File]::WriteAllText("$PWD\_site\index.html", $html)
           Copy-Item -Recurse data\icons _site\data\icons
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preise
+          path: data/prices.js
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -82,3 +94,31 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+  verlauf:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - uses: actions/checkout@v7
+        with:
+          ref: verlauf
+          path: verlauf
+      - uses: actions/download-artifact@v8
+        with:
+          name: preise
+          path: neu
+      - name: Tagesstand speichern
+        run: |
+          python3 tools/verlauf.py neu/prices.js verlauf
+          cd verlauf
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Preise vom $(date -u +%F)"
+          git push
