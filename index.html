@@ -75,6 +75,11 @@ button.tag:hover { color:var(--gold); }
 .p { font-weight:650; white-space:nowrap; } .u1 { color:var(--muted); font-weight:400; font-size:13px; } .cur { width:1.45em; height:1.45em; object-fit:contain; vertical-align:-.36em; }
 .auf-t { color:var(--good); } .ab-t { color:var(--bad); }
 .trend { display:flex; gap:6px; align-items:center; justify-content:flex-end; font-size:13px; white-space:nowrap; }
+/* Preisverlauf */
+.vl { position:relative; min-height:262px; }
+.vlkopf { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; margin-bottom:6px; } .vlkopf .seg { margin-left:auto; } .vlkopf .seg button { padding:3px 9px; font-size:13px; }
+.vl svg { display:block; width:100%; touch-action:pan-y; cursor:crosshair; border-radius:6px; } .vl text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.vltip { position:absolute; pointer-events:none; background:#0b0c0f; border:1px solid #4a5060; border-radius:8px; padding:5px 10px; font-size:13px; line-height:1.45; white-space:nowrap; z-index:2; }
 .teurer { font-size:12px; color:var(--muted); } .teurer .p { color:var(--gold); font-weight:600; } .teuer p, .teuer ul { margin-bottom:6px; }
 /* Dropchance */
 .pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:0 9px; font-size:12px; line-height:20px; color:#c8c5bd; white-space:nowrap; }
@@ -177,7 +182,7 @@ for (const i of ITEMS) {
 const nachId = new Map(ITEMS.map(i => [i.id, i]));
 
 /* ---------- Zustand ---------- */
-const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])) };
+const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7) };
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'craft';
 
 /* ---------- Darstellung ---------- */
@@ -244,7 +249,7 @@ function details(i) {
   if (i.drops) b.push(`<h4>Dropchance</h4>${i.drops.map(d => `<p style="margin-bottom:5px">${pille(d)} ${esc(d.q)}${d.i ? `<br><span class="small">${esc(d.i)}</span>` : ''}${d.s ? `<br><span class="small muted">Quelle: ${link(d.s)}</span>` : ''}</p>`).join('')}`);
   if (i.req) b.push(`<h4>Voraussetzung</h4><p>${esc(i.req)}</p>`);
   if (i.h) {
-    b.push(`<h4>Preisverlauf 7 Tage</h4>${trend(i.h, 150, 40).replace('class="trend', 'style="justify-content:flex-start" class="trend') || '<p class="muted">Keine Daten.</p>'}`);
+    b.push(`<h4>Preisverlauf in ${cur(vlOrb(i.h))}</h4><div class="vl" data-vl="${i.id}"></div>`);
     if (i.h.b && i.h.v < 10) b.push(`<p class="warn small">Nur ${i.h.v} Angebote, der Preis ist unsicher.</p>`);
   }
   if (i.u) b.push(wannTeuer(i));
@@ -264,6 +269,72 @@ function karte(i) {
     ${auf ? details(i) : `<div class="txt ${i.de ? '' : 'spiel'}">${esc(kurz)}</div>${wo(i) ? `<p class="small" style="margin:6px 0"><span class="muted">Fundort:</span> ${esc(wo(i))}</p>` : ''}`}
     <div style="margin:8px 0">${tagsHtml(i)}</div><div class="foot">${pille(besterDrop(i)) || '<span></span>'}${trend(i.h)}</div></div>`;
 }
+
+/* ---------- Preisverlauf ---------- */
+// Ein Preis pro Tag seit Ligastart (tools/verlauf.py). Die Datei ist gross und wird erst beim ersten Aufklappen geladen.
+const VL_DATEI = 'data/verlauf.js', TAG = 864e5;
+let vlLaden;
+const vlHole = src => new Promise((ok, fehler) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fehler; document.head.append(s); });
+// Auf dem eigenen PC gibt es die Datei nicht, dort kommt sie von der Online-Seite.
+const vlDaten = () => vlLaden ??= vlHole(VL_DATEI).catch(() => /^(|localhost|127\.0\.0\.1)$/.test(location.hostname) ? vlHole('https://lordloss90.github.io/poe2-preise/' + VL_DATEI) : null).catch(() => {}).then(() => window.VERLAUF?.league === P.league ? window.VERLAUF : null);
+const vkey = l => [l.t, l.n, l.b || '', l.r || '', l.k ? '1' : ''].join('|');   // wie schluessel() in tools/verlauf.py
+const vlOrb = l => l.n === 'Divine Orb' ? 'chaos' : 'div';   // 1 Divine ist immer 1 Divine, darum dort der Kurs in Chaos
+const tagMs = s => Date.parse(s.slice(0, 10) + 'T00:00:00Z');
+const datum = (t, o) => new Date(t).toLocaleDateString('de-DE', {timeZone:'UTC', ...o});
+const genau = n => n >= 1000 ? Math.round(n).toLocaleString('de-DE') : n.toLocaleString('de-DE', {maximumSignificantDigits:3});
+const proz = n => `<span class="${n >= 0 ? 'auf-t' : 'ab-t'}">${n > 0 ? '+' : ''}${n.toLocaleString('de-DE', {maximumFractionDigits:Math.abs(n) < 10 ? 1 : 0})} %</span>`;
+function vlPunkte(V, l) {
+  const start = tagMs(V.start), jetzt = tagMs(P.updated);
+  if (vlOrb(l) === 'chaos') return [...V.chaos.map((c, n) => ({t:start + n * TAG, p:c, x:V.exalted[n]})).filter(x => x.p && x.t < jetzt), {t:jetzt, p:P.rates?.chaos, x:P.rates?.exalted, jetzt:1}];
+  const d = (V.p[vkey(l)] || []).map((p, n) => ({t:start + n * TAG, p, c:V.chaos[n], x:V.exalted[n]})).filter(x => x.p && x.t < jetzt);
+  return [...d, {t:jetzt, p:l.p, c:P.rates?.chaos, x:P.rates?.exalted, jetzt:1}];
+}
+// Runde Werte fuer die Skala, etwa vier bis fuenf Stufen.
+function skala(lo, hi) {
+  if (hi - lo < hi * .02) { const m = hi * .02; lo -= m; hi += m; }
+  const roh = (hi - lo) / 4, z = 10 ** Math.floor(Math.log10(roh)), schritt = [1, 2, 2.5, 5, 10].find(f => f * z >= roh * .999) * z;
+  const a = Math.max(0, Math.floor(lo / schritt + 1e-9)), b = Math.ceil(hi / schritt - 1e-9), st = Math.max(0, -Math.floor(Math.log10(schritt) + 1e-9)) + (Math.abs(schritt / z - 2.5) < 1e-9 ? 1 : 0);
+  return {werte:Array.from({length:b - a + 1}, (_, n) => (a + n) * schritt), text:v => v.toLocaleString('de-DE', {minimumFractionDigits:Math.min(st, 12), maximumFractionDigits:Math.min(st, 12)})};
+}
+async function vlZeichne(el) {
+  const V = await vlDaten(), i = nachId.get(el.dataset.vl); if (!el.isConnected) return;
+  const alle = V && i.h.p ? vlPunkte(V, i.h) : [], ende = alle.at(-1)?.t, tage = alle.length ? Math.round((ende - alle[0].t) / TAG) : 0;
+  if (alle.length < 2) { el.style.minHeight = 0; el.innerHTML = `<p class="small muted">${V ? 'Noch zu wenige Tage für ein Diagramm.' : 'Der Verlauf konnte nicht geladen werden.'}</p>`; return; }
+  const wahl = [7, 30].filter(n => n < tage), z = wahl.includes(S.zeitraum) ? S.zeitraum : S.zeitraum === 0 || !wahl.length ? 0 : wahl.at(-1);
+  let d = z ? alle.filter(x => x.t >= ende - z * TAG) : alle; if (d.length < 2) d = alle.slice(-2);
+  const pmin = Math.min(...d.map(x => x.p)), pmax = Math.max(...d.map(x => x.p)), sk = skala(pmin, pmax), spanne = Math.round((ende - d[0].t) / TAG);
+  const b = Math.max(260, el.clientWidth), h = 220, oben = 12, unten = h - 30, links = Math.max(...sk.werte.map(v => sk.text(v).length)) * 7 + 14, rechts = b - 14;
+  const lo = sk.werte[0], hi = sk.werte.at(-1), X = t => links + 8 + (t - d[0].t) / (ende - d[0].t) * (rechts - links - 8), Y = p => unten - (p - lo) / (hi - lo) * (unten - oben);
+  const proTag = (rechts - links - 8) / spanne, alleN = Math.ceil(46 / proTag); let achse = '';
+  for (let n = 0; n <= spanne; n++) { const x = X(ende - n * TAG).toFixed(1), text = n % alleN === 0;
+    if (text || proTag >= 8) achse += `<line x1="${x}" x2="${x}" y1="${unten}" y2="${unten + (text ? 7 : 4)}" stroke="#5a6070"/>`;
+    if (text) achse += `<text x="${x}" y="${unten + 21}" text-anchor="${n ? 'middle' : 'end'}" ${n ? '' : 'dx="14"'}>${datum(ende - n * TAG, {day:'numeric', month:'numeric'})}</text>`; }
+  const pkt = d.map(x => [X(x.t), Y(x.p)]), fmt = q => q.map(v => v.toFixed(1)).join(','), delta = (d.at(-1).p / d[0].p - 1) * 100;
+  el.innerHTML = `<div class="vlkopf small"><span>${proz(delta)} in ${spanne} ${spanne === 1 ? 'Tag' : 'Tagen'}</span><span class="muted">Tief ${genau(pmin)} · Hoch ${genau(pmax)}</span>${wahl.length ? `<span class="seg" role="group" aria-label="Zeitraum">${[...wahl, 0].map(n => `<button data-zeitraum="${n}" aria-pressed="${n === z}">${n ? n + ' Tage' : 'Ganze Liga'}</button>`).join('')}</span>` : ''}</div>
+    <svg height="${h}" viewBox="0 0 ${b} ${h}" tabindex="0" role="img" aria-label="Preisverlauf ${esc(i.n)} vom ${datum(d[0].t, {day:'numeric', month:'long'})} bis ${datum(ende, {day:'numeric', month:'long'})}: von ${genau(d[0].p)} auf ${genau(d.at(-1).p)} ${ORB[vlOrb(i.h)][1]}. Mit den Pfeiltasten einzelne Tage ansehen.">
+    ${sk.werte.map(v => `<line x1="${links}" x2="${rechts}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#2b2f38"/><text x="${links - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${sk.text(v)}</text>`).join('')}
+    <line x1="${links}" x2="${rechts}" y1="${unten}" y2="${unten}" stroke="#5a6070"/><line x1="${links}" x2="${links}" y1="${oben}" y2="${unten}" stroke="#5a6070"/>${achse}
+    <line class="fk" y1="${oben}" y2="${unten}" stroke="#9a978f" visibility="hidden"/>
+    <polyline points="${pkt.map(fmt).join(' ')}" fill="none" stroke="#c9a45c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${proTag >= 14 ? pkt.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.5" fill="#c9a45c"/>`).join('') : ''}
+    <circle class="fp" cx="${pkt.at(-1)[0].toFixed(1)}" cy="${pkt.at(-1)[1].toFixed(1)}" r="4.5" fill="#c9a45c" stroke="#17191e" stroke-width="2"/></svg><div class="vltip" role="status" hidden></div>${z === 7 && !i.h.t.startsWith('Unique') && i.h.c != null && Math.abs(delta - i.h.c) > 5 ? '<p class="small muted">In der Liste steht der Trend von poe.ninja. Er rechnet in der meistgehandelten Währung, das Diagramm in ' + ORB[vlOrb(i.h)][1] + 's.</p>' : ''}`;
+  // Fadenkreuz: rastet am naechsten Tag ein, mit Maus, Finger oder Pfeiltasten.
+  const svg = el.querySelector('svg'), tip = el.querySelector('.vltip'), fk = el.querySelector('.fk'), fp = el.querySelector('.fp'); let n = d.length - 1;
+  const setze = (cx, cy) => { fp.setAttribute('cx', cx); fp.setAttribute('cy', cy); fk.setAttribute('x1', cx); fk.setAttribute('x2', cx); };
+  const zeige = k => { n = k; const x = d[k], [cx, cy] = pkt[k], v = d[k - 1], orb = vlOrb(i.h), klein = orb === 'chaos' ? x.x && ['ex', x.x] : x.p >= 1 ? null : x.c && x.p * x.c >= 1 ? ['chaos', x.p * x.c] : x.x ? ['ex', x.p * x.x] : null;
+    setze(cx, cy); fk.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<span class="muted">${datum(x.t, {weekday:'short', day:'numeric', month:'short'})}${x.jetzt ? ' (aktuell)' : ''}</span><br><b>${genau(x.p)}</b> ${cur(orb)}${klein ? ` <span class="muted">≈ ${genau(klein[1])}</span> ${cur(klein[0])}` : ''}${v ? `<br>${proz((x.p / v.p - 1) * 100)} <span class="muted">seit ${x.t - v.t === TAG ? 'Vortag' : datum(v.t, {day:'numeric', month:'numeric'})}</span>` : ''}`;
+    tip.hidden = false; const tb = tip.offsetWidth, th = tip.offsetHeight, f = svg.clientWidth / b;
+    tip.style.left = Math.max(0, cx * f + 12 + tb > el.clientWidth ? cx * f - 12 - tb : cx * f + 12) + 'px';
+    tip.style.top = el.firstChild.offsetHeight + 6 + Math.max(0, Math.min(unten - th - 4, cy - th / 2)) + 'px'; };
+  const weg = () => { tip.hidden = true; fk.setAttribute('visibility', 'hidden'); setze(...pkt.at(-1)); n = d.length - 1; };
+  const zeiger = e => { const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * b / r.width; zeige(pkt.reduce((a, q, k) => Math.abs(q[0] - mx) < Math.abs(pkt[a][0] - mx) ? k : a, 0)); };
+  svg.onpointermove = svg.onpointerdown = zeiger; svg.onpointerleave = e => { if (e.pointerType === 'mouse') weg(); }; svg.onblur = weg;
+  svg.onkeydown = e => { const k = {ArrowLeft:n - 1, ArrowRight:n + 1, Home:0, End:d.length - 1}[e.key]; if (k == null) return; e.preventDefault(); zeige(Math.max(0, Math.min(d.length - 1, k))); };
+  svg.onfocus = () => { if (svg.matches(':focus-visible')) zeige(n); };
+}
+const vlNeu = alle => Promise.all([...document.querySelectorAll(alle ? '.vl' : '.vl:empty')].map(vlZeichne));
+let vlWarte, vlBreite = innerWidth; addEventListener('resize', () => { if (innerWidth === vlBreite) return; vlBreite = innerWidth; clearTimeout(vlWarte); vlWarte = setTimeout(() => vlNeu(true), 150); });
 
 /* ---------- Filtern ---------- */
 const imTab = (i, t) => t === 'alle' || t === 'bosse' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
@@ -313,7 +384,7 @@ function zeichne() {
 }
 function mehr() {
   if (gezeigt >= treffer.length) return;
-  $('#liste').insertAdjacentHTML('beforeend', treffer.slice(gezeigt, gezeigt += 60).map(S.ansicht === 'karten' ? karte : zeile).join(''));
+  $('#liste').insertAdjacentHTML('beforeend', treffer.slice(gezeigt, gezeigt += 60).map(S.ansicht === 'karten' ? karte : zeile).join('')); vlNeu();
 }
 function zeichneTags(basis) {
   const z = {}; for (const i of treffer) for (const t of i.tags) z[t] = (z[t] || 0) + 1;
@@ -356,6 +427,7 @@ document.addEventListener('click', e => {
   if (b?.id === 'reset') { // Werkseinstellungen, nur Reiter und Favoriten bleiben
     leeren(); S.auf.clear(); S.alleTags = false; S.sort = $('#sort').value = 'pab'; S.einheit = 'auto'; S.ansicht = 'tabelle'; merke('einheit', S.einheit); merke('ansicht', S.ansicht);
     if (S.vorher) { setzeTab(S.vorher); S.vorher = null; } return zeichne(); }
+  if (d.zeitraum) { S.zeitraum = +d.zeitraum; merke('zeitraum', S.zeitraum); const v = b.closest('.vl'); return vlNeu(true).then(() => v.querySelector(`[data-zeitraum="${d.zeitraum}"]`)?.focus({preventScroll:true})); }
   const seg = b?.parentElement.id;
   if (seg === 'einheit' || seg === 'ansicht') { S[seg] = d.v; merke(seg, d.v); return zeichne(); }
   // Zeile oder Karte auf- und zuklappen
@@ -363,7 +435,7 @@ document.addEventListener('click', e => {
   const el = kopf && kopf.closest('[data-id]'); if (!el || getSelection().toString()) return;
   const id = el.dataset.id; S.auf.has(id) ? S.auf.delete(id) : S.auf.add(id); if (S.auf.size) $('#reset').disabled = false;
   const t = document.createElement('template'); t.innerHTML = (S.ansicht === 'karten' ? karte : zeile)(nachId.get(id)).trim();
-  const neu = t.content.firstChild, fokus = el.contains(document.activeElement); el.replaceWith(neu); if (fokus) neu.querySelector('.nm').focus({preventScroll:true});
+  const neu = t.content.firstChild, fokus = el.contains(document.activeElement); el.replaceWith(neu); vlNeu(); if (fokus) neu.querySelector('.nm').focus({preventScroll:true});
 });
 document.addEventListener('input', e => {
   if (!e.target.matches('.lfilter')) return;

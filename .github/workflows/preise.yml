@@ -58,6 +58,19 @@ jobs:
           $p = [IO.File]::ReadAllText("$PWD\data\prices.js").Trim()
           $d = $p.Substring(14).TrimEnd(';') | ConvertFrom-Json
           if (@($d.failed).Count -gt 2) { throw "Zu viele Kategorien fehlen: $($d.failed -join ', ')" }
+      # Klappt der Verlauf nicht, geht die Seite trotzdem mit neuen Preisen online, nur ohne Diagramm.
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: verlauf
+          path: verlauf
+      - name: Verlauf fuer das Diagramm bauen
+        continue-on-error: true
+        shell: powershell
+        run: |
+          # Der heutige Stand fliesst nur hier mit ein, gespeichert wird er im Job "verlauf".
+          python tools/verlauf.py data/prices.js verlauf data/verlauf.js
+          if ($LASTEXITCODE) { exit 1 }
       - name: Seite zusammenstellen
         shell: powershell
         run: |
@@ -69,6 +82,13 @@ jobs:
             $v = (Get-FileHash "data\$n").Hash.Substring(0, 10).ToLower()
             $neu = $html.Replace("src=`"data/$n`"", "src=`"data/$n`?v=$v`"")
             if ($neu -eq $html) { throw "Einbindung von $n nicht gefunden" }
+            $html = $neu
+          }
+          if (Test-Path data\verlauf.js) {
+            Copy-Item data\verlauf.js _site\data
+            $v = (Get-FileHash data\verlauf.js).Hash.Substring(0, 10).ToLower()
+            $neu = $html.Replace("VL_DATEI = 'data/verlauf.js'", "VL_DATEI = 'data/verlauf.js?v=$v'")
+            if ($neu -eq $html) { throw 'Einbindung von verlauf.js nicht gefunden' }
             $html = $neu
           }
           [IO.File]::WriteAllText("$PWD\_site\index.html", $html)
