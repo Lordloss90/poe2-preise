@@ -27,25 +27,32 @@ nav .z { display:inline-block; text-align:left; font-variant-numeric:tabular-num
 main { max-width:1336px; margin:0 auto; padding:0 28px 40px; }
 .controls { position:sticky; top:0; z-index:5; background:rgba(15,16,19,.97); padding:12px 0; border-bottom:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
 input[type=search], input[type=text], select { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
-input[type=search] { width:280px; } .preis { width:76px; }
+#q { flex:1 1 240px; min-width:0; } .preis { width:76px; }
+.cg { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+#gruppe { width:200px; } #mehr { min-width:92px; }
+#mehr[aria-expanded=true], #mehr.an { border-color:var(--gold); color:var(--gold); }
 .btn { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:7px 11px; }
 .btn:hover { border-color:#4a5060; } .btn:disabled { opacity:.45; cursor:default; border-color:var(--line); }
 .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
 .seg button { background:var(--panel2); border:0; padding:7px 11px; color:var(--muted); }
 .seg button[aria-pressed=true] { background:#3a301c; color:var(--gold); }
-.tags { padding:10px 0; display:grid; gap:6px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; display:grid; gap:10px; } .panel[hidden] { display:none; } .tagrow > .pl { width:auto; margin-left:18px; }
+.tags { display:grid; gap:8px; } .tags:empty { display:none; }
 .tagrow { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 .tagrow > span { width:74px; color:var(--muted); font-size:13px; }
 .chip { background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:1px 10px; font-size:13px; color:#cfcac0; }
-.kacheln { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; margin-bottom:6px; }
-.kachel { display:flex; align-items:center; gap:10px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; min-height:56px; }
-.kachel img { width:38px; height:38px; object-fit:contain; flex:none; } .kachel b { display:block; font-size:15px; line-height:1.2; font-weight:650; } .kachel i { font-style:normal; color:var(--muted); font-size:12px; }
+.kacheln { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; } .kacheln:empty { display:none; }
+.kachel { flex:1 0 auto; display:flex; align-items:center; gap:8px; text-align:left; white-space:nowrap; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 12px 4px 8px; min-height:42px; }
+.kachel img { width:32px; height:32px; object-fit:contain; flex:none; } .kachel b { font-size:15px; font-weight:650; } .kachel i { font-style:normal; color:var(--muted); font-size:12px; margin-left:6px; font-variant-numeric:tabular-nums; display:inline-block; min-width:3ch; }
 .kachel:hover { border-color:var(--gold); } .kachel:disabled { opacity:.4; cursor:default; border-color:var(--line); }
 .kachel[aria-pressed=true] { background:#3a301c; border-color:var(--gold); color:var(--gold); }
 .chip:hover { border-color:#5a6070; }
 .chip[aria-pressed=true] { background:#3a301c; border-color:var(--gold); color:var(--gold); }
 .chip i { font-style:normal; opacity:.6; font-size:12px; margin-left:3px; }
-.info { display:flex; gap:12px; align-items:center; min-height:30px; margin:4px 0 8px; }
+.info { display:flex; gap:6px 8px; flex-wrap:wrap; align-items:center; min-height:34px; margin:8px 0; } #anzahl { margin-right:6px; }
+.aktiv { display:contents; } .info .btn { padding:3px 10px; font-size:13px; margin-left:auto; } .korr { flex-basis:100%; }
+.trenner { grid-column:1/-1; padding:16px 10px 6px; color:var(--muted); font-size:13px; border-bottom:1px solid var(--line); }
+.btn.klein { padding:3px 10px; font-size:13px; margin-top:14px; }
 .tag { display:inline-block; background:var(--panel2); border:0; border-radius:6px; padding:0 7px; font-size:12px; line-height:20px; color:#cfcac0; }
 button.tag:hover { color:var(--gold); }
 .icon { width:52px; height:52px; flex:none; display:grid; place-items:center; background:#0b0c0f; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
@@ -106,10 +113,18 @@ button.drop:hover .dn { color:var(--gold); }
 footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 @media (max-width:900px) {
   header { padding-left:14px; padding-right:14px; } main { padding:0 14px 30px; }
-  .kacheln { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); }
-  .controls { position:static; } input[type=search] { width:100%; }
-  .row { grid-template-columns:30px 52px 1fr auto; } .row .wo, .row .dr, .row .tr, .row.kopf { display:none; }
-  .detail { padding-left:14px; } .liste dl > div { grid-template-columns:1fr; } .dgrid { grid-template-columns:1fr; } .bossgrid, .grid { grid-template-columns:1fr; }
+  header { padding-top:10px; } h1 { font-size:20px; } .top { gap:0 16px; } .liga { display:none; }
+  /* Reiter und Mechaniken: eine Zeile zum Wischen */
+  nav, .kacheln { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-left:-14px; margin-right:-14px; padding:0 14px; } nav::-webkit-scrollbar, .kacheln::-webkit-scrollbar { display:none; }
+  nav { margin-top:6px; } nav button { flex:none; white-space:nowrap; padding:9px 12px; } nav button[aria-selected=true] { margin-bottom:0; } .kachel { flex:none; min-height:44px; }
+  input[type=search], input[type=text], select { font-size:16px; } .controls { padding:8px 0; gap:8px; } #q { flex-basis:0; } .controls .btn, #q { min-height:42px; }
+  .cg { display:none; } .filterauf .cg { display:flex; flex-basis:100%; } .filterauf .controls { position:static; } .cg select { flex:1 1 100%; } .panel select { flex:1 1 100%; }
+  .chip { padding:5px 12px; } .tagrow > span, .tagrow > .pl { width:100%; margin-left:0; }
+  .row { grid-template-columns:34px 52px minmax(0,1fr) auto; gap:0 10px; padding:8px 0; } .row .wo, .row .dr, .row.kopf, .row .tr svg { display:none; }
+  .row > * { grid-row:1/3; } .row .r { grid-row:1; align-self:end; } .row .tr { grid-row:2; align-self:start; } .row .tr:empty { display:none; } .row .tr:empty, .row .r:has(+ .tr:empty) { grid-row:1/3; align-self:center; }
+  .row:not(.auf) .rt { display:none; } .stern { padding:12px 6px; }
+  .detail { padding-left:14px; } .liste dl > div { grid-template-columns:1fr; } .dgrid, .bossgrid, .grid { grid-template-columns:minmax(0,1fr); }
+  .drop { grid-template-columns:42px minmax(0,1fr) auto auto; } .drop .pill { white-space:normal; max-width:120px; border-radius:10px; }
 }
 </style>
 </head>
@@ -122,21 +137,23 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   <div id="liste-bereich">
     <div class="controls">
       <input type="search" id="q" placeholder="Alle Items durchsuchen…" aria-label="Alle Items durchsuchen">
-      <select id="gruppe" aria-label="Kategorie"></select>
-      <select id="drop" aria-label="Dropchance"></select>
-      <span class="small muted">Preis</span>
-      <input type="text" class="preis" id="pmin" inputmode="decimal" placeholder="ab" aria-label="Preis ab, in Divine">
-      <input type="text" class="preis" id="pmax" inputmode="decimal" placeholder="bis" aria-label="Preis bis, in Divine"><span class="small muted" data-orb="div"></span>
-      <select id="sort" aria-label="Sortierung">
-        <option value="pab">Teuerste zuerst</option><option value="pauf">Günstigste zuerst</option><option value="name">Name A–Z</option>
-        <option value="tab">Größter Preisanstieg</option><option value="tauf">Größter Preisfall</option>
-      </select>
-      <span class="seg" id="einheit" role="group" aria-label="Währung"><button data-v="auto">Auto</button><button data-v="div" data-orb="div" aria-label="Divine Orb"></button><button data-v="chaos" data-orb="chaos" aria-label="Chaos Orb"></button><button data-v="ex" data-orb="ex" aria-label="Exalted Orb"></button></span>
-      <span class="seg" id="ansicht" role="group" aria-label="Ansicht"><button data-v="tabelle">Tabelle</button><button data-v="karten">Karten</button></span>
-      <button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Favoriten bleiben.">↺ Zurücksetzen</button>
+      <button class="btn" id="mehr" aria-expanded="false" aria-controls="panel">Filter</button>
+      <div class="cg">
+        <select id="gruppe" aria-label="Kategorie"></select>
+        <select id="sort" aria-label="Sortierung">
+          <option value="pab">Teuerste zuerst</option><option value="pauf">Günstigste zuerst</option><option value="name">Name A–Z</option>
+          <option value="tab">Größter Preisanstieg</option><option value="tauf">Größter Preisfall</option>
+        </select>
+        <span class="seg" id="einheit" role="group" aria-label="Währung"><button data-v="auto">Auto</button><button data-v="div" data-orb="div" aria-label="Divine Orb"></button><button data-v="chaos" data-orb="chaos" aria-label="Chaos Orb"></button><button data-v="ex" data-orb="ex" aria-label="Exalted Orb"></button></span>
+        <span class="seg" id="ansicht" role="group" aria-label="Ansicht"><button data-v="tabelle">Tabelle</button><button data-v="karten">Karten</button></span>
+      </div>
     </div>
-    <div class="tags" id="tags"></div>
-    <div class="info small"><span class="muted" id="anzahl"></span></div>
+    <div class="panel" id="panel" hidden>
+      <div class="tagrow"><span>Drop</span><select id="drop" aria-label="Dropchance"></select><span class="pl">Preis</span><input type="text" class="preis" id="pmin" inputmode="decimal" placeholder="ab" aria-label="Preis ab, in Divine"> <input type="text" class="preis" id="pmax" inputmode="decimal" placeholder="bis" aria-label="Preis bis, in Divine"><b class="small" data-orb="div"></b></div>
+      <div class="tags" id="tags"></div>
+    </div>
+    <div class="kacheln" id="kacheln" role="group" aria-label="Mechanik"></div>
+    <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Favoriten bleiben.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
     <div id="boss-bereich" hidden></div>
     <div id="liste"></div><div id="ende"></div>
   </div>
@@ -156,6 +173,59 @@ const MECH = ['Abyss','Breach','Ritual','Delirium','Expedition','Trial of the Se
 const MECH_ICON = { 'Abyss':"Kulemak's Invitation", 'Breach':'Breachstone', 'Ritual':'Omen of the Ancients', 'Delirium':'Simulacrum', 'Expedition':'Expedition Logbook', 'Trial of the Sekhemas':"Zarokh's Reliquary Key: Temporalis", 'Trial of Chaos':'Victorious Fate', "Atziri's Temple":"Architect's Orb", 'Conquerors':'Bloodvial of Sevira', 'Anomaly Map':"Garukhan's Resolve", 'Corrupted Nexus':'Crystallised Corruption', 'Pinnacle':'Ancient Crisis Fragment' };
 const lies = (k, d) => { try { return JSON.parse(localStorage.getItem('poe2-' + k)) ?? d; } catch { return d; } };
 const merke = (k, v) => { try { localStorage.setItem('poe2-' + k, JSON.stringify(v)); } catch {} };
+
+/* ---------- Suche ---------- */
+// Gleiche Schreibweise fuer Suche und Texte: klein, ohne Apostrophe und Satzzeichen, ä = ae.
+const norm = s => String(s ?? '').normalize('NFC').toLowerCase().replace(/[äöüß]/g, c => ({ä:'ae',ö:'oe',ü:'ue',ß:'ss'}[c])).normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9%+]+/g, ' ').trim();
+// Deutsche Woerter = englische Begriffe der Items (mehrere mit |). Endungen wie -e oder -en gehen von allein.
+const DEUTSCH = new Map(`stiefel schuhe=boots;handschuh=gloves;helm=helmet;guertel=belt;amulett halskette=amulet;ring=ring;juwel=jewel;schild=shield|buckler|targe;ruestung=armour;koerperruestung brustpanzer brustruestung=body armour;koecher=quiver
+fokus=focus|foci;bogen boegen=bow;armbrust armbrueste=crossbow;stab staebe=staff|staves|quarterstaff|quarterstaves|wand;kampfstab kampfstaebe=quarterstaff|quarterstaves;zauberstab zauberstaebe=wand;zepter szepter=sceptre;speer=spear
+schwert=sword;axt aexte=axe;dolch=dagger;streitkolben kolben keule=mace;flasche flaeschchen trank traenke=flask;unikat einzigartig=unique;waehrung=currency;sphaere kugel=orb;goettlich=divine;erhaben=exalted;chaossphaere=chaos orb;spiegel=mirror
+essenz=essence;seelenkern=soul core;goetze=idol;knochen=bone|rib|jawbone|collarbone|cranium|vertebrae;schluessel=key;tafel=tablet;wegstein karte=waystone;edelstein gemme=gem;katalysator=catalyst;legierung=alloy;fragment splitter=fragment|splinter;reliquie=relic
+leben=life;energieschild=energy shield;ausweichen ausweichwert=evasion;geschwindigkeit tempo=speed;bewegungsgeschwindigkeit bewegungstempo lauftempo laufgeschwindigkeit=movement speed;angriffsgeschwindigkeit angriffstempo=attack speed;zaubergeschwindigkeit zaubertempo=cast speed
+schaden=damage;feuer=fire;kaelte=cold;blitz=lightning;physisch=physical;gift=poison;blutung bluten=bleeding;entzuenden entzuendung=ignite;einfrieren gefroren=freeze|frozen;schock=shock;betaeubung betaeuben=stun;widerstand widerstaende=resistance;kritisch krit=critical
+feuerschaden=fire damage;kaelteschaden=cold damage;blitzschaden=lightning damage;chaosschaden=chaos damage;feuerwiderstand=fire resistance;kaeltewiderstand=cold resistance;blitzwiderstand=lightning resistance;chaoswiderstand=chaos resistance
+staerke=strength;geschick geschicklichkeit=dexterity;intelligenz=intelligence;geist=spirit;kreatur diener=minion;begleiter=companion;fluch flueche=curse;raserei=frenzy;wut=rage;seltenheit=rarity;dornen=thorns;blocken=block;geschoss projektil=projectile;nahkampf=melee
+zauber=spell;angriff=attack;verderbt verderbnis korrumpiert=corrupt;sockel fassung=socket;qualitaet=quality;abklingzeit=cooldown;aufladung ladung=charge;gestaltwandel=shapeshift;verbuendet=allies;erfahrung=experience;granate=grenade;falle=trap;kriegsschrei=warcry;lebensraub=leech
+abgrund=abyss;riss=breach;nebel=delirium;tempel=temple;pruefung=trial;eroberer=conquerors;anomalie=anomaly;zitadelle=citadel;truhe=strongbox;handwerk herstellung=crafting`.split(/[;\n]/).flatMap(z => { const [d, e] = z.split('='); return d.split(' ').map(w => [w, e.split('|')]); }));
+const deutsch = w => { if (DEUTSCH.has(w)) return DEUTSCH.get(w); const k = w.replace(/(ern|en|er|es|em|e|n|s)$/, ''); return k.length >= 4 ? DEUTSCH.get(k) || DEUTSCH.get(k + 'e') : null; };
+// Zahl der Tippfehler zwischen zwei Woertern (vertauschte Buchstaben zaehlen als einer).
+function fehler(a, b) {
+  let v, z = Array.from({length:b.length + 1}, (_, n) => n);
+  for (let i = 1; i <= a.length; i++) { const n = [i];
+    for (let j = 1; j <= b.length; j++) { n[j] = Math.min(z[j] + 1, n[j - 1] + 1, z[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], v[j - 2] + 1); }
+    v = z; z = n; }
+  return z[b.length];
+}
+let WORTE;   // alle bekannten Woerter fuer die Tippfehler-Suche, erst beim ersten Bedarf gebaut
+function korrigiere(w) {
+  if (w.length < 4 || /\d/.test(w)) return null;
+  if (!WORTE) { WORTE = new Map(); const rein = (t, g) => { for (const x of t.split(' ')) if (x.length > 3) WORTE.set(x, Math.min(g, WORTE.get(x) ?? 9)); };
+    for (const i of ITEMS) { rein(i.sh, 0); rein(i.st, .4); } for (const b of BOSSE) rein(b.sh, 0); for (const d of DEUTSCH.keys()) rein(d, .1); }
+  const max = w.length < 6 ? 1 : 2; let best = null, wert = max + .9;
+  for (const [x, g] of WORTE) {
+    if (x.length < w.length - max) continue;
+    let f = Math.abs(x.length - w.length) <= max ? fehler(w, x) : 9;
+    if (f > max && w.length > 4 && x.length > w.length && fehler(w, x.slice(0, w.length)) === 1) f = 1.3;   // noch nicht fertig getippt
+    if (f <= max && (f += g + (x[0] === w[0] ? 0 : .5)) < wert) { wert = f; best = x; }
+  }
+  return best;
+}
+// Setzt bei jedem Item und Boss tq: 2 = Name, Kategorie oder Tag passt, 1 = nur der Text, 0 = kein Treffer.
+function suche() {
+  const alle = [...ITEMS, ...BOSSE], worte = norm(S.q).split(' ').filter(Boolean); S.korr = [];
+  const in1 = (t, x, kurz) => x.en.some(e => t.includes(' ' + e)) || t.includes((x.anfang || kurz ? ' ' : '') + x.w);
+  const bau = w => { const en = deutsch(w) || []; return {w, en, anfang:en.length > 0}; };
+  const gibts = x => alle.some(i => in1(i.sh, x) || in1(i.st, x, x.w.length < 5));
+  const l = worte.map(w => { let x = bau(w); if (x.en.length || alle.some(i => in1(i.sh, x))) return x;
+    // Noch nicht fertig getipptes deutsches Wort, z. B. "stief"
+    if (w.length > 3) { const en = [...DEUTSCH].filter(([d]) => d.startsWith(w)).flatMap(d => d[1]); if (en.length) return {w, en, anfang:true}; }
+    if (gibts(x)) return x;
+    const k = korrigiere(w); if (k && gibts(x = bau(k))) { S.korr.push([w, k]); return x; }
+    return bau(w); });
+  for (const i of alle) { i.tq = 2; for (const x of l) { if (in1(i.sh, x)) continue; if (in1(i.st, x, x.w.length < 5)) i.tq = 1; else { i.tq = 0; break; } } }
+  S.qn = worte.join(' ');
+}
 
 /* ---------- Preise den Items zuordnen ---------- */
 const RUNE = /^Rune(forged|mastered) /;
@@ -177,9 +247,13 @@ for (const i of ITEMS) {
     if (t) i.t = t;
     if (i.u && i.pl.some(l => RUNE.test(l.b))) i.tags.push('Runeforge');
   }
-  i.such = [i.n, i.base, i.g, i.wo, i.de, (i.teuer||[]).join(' '), i.tags.join(' '), (i.txt||[]).join(' '), [].concat(i.liste||[]).map(l => l.k === 2 ? '' : l.k ? l.z.filter(z => Array.isArray(z) && z.length > 1).map(z => z[0] + ' ' + (z[3] || '')).join(' ') : l.z.flat().join(' ')).join(' '), (i.drops||[]).map(d => d.q).join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' ').toLowerCase();
+  if (i.g === 'Tablet') i.g = 'Tablets';
+  // sh: Name, Basis, Kategorie, Tags. st: alles Uebrige. Treffer in sh stehen in der Liste oben.
+  i.sn = norm(i.n); i.sh = ` ${norm([i.n, i.base, i.g, i.tags.join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' '))} ${i.sn.replace(/ /g, '')} `;
+  i.st = ` ${norm([i.wo, i.de, (i.teuer||[]).join(' '), (i.txt||[]).join(' '), [].concat(i.liste||[]).map(l => l.k === 2 ? '' : l.k ? l.z.filter(z => Array.isArray(z) && z.length > 1).map(z => z[0] + ' ' + (z[3] || '')).join(' ') : l.z.flat().join(' ')).join(' '), (i.drops||[]).map(d => d.q).join(' ')].join(' '))} `;
 }
-const nachId = new Map(ITEMS.map(i => [i.id, i]));
+const nachId = new Map(ITEMS.map(i => [i.id, i])), ALLETAGS = new Set(ITEMS.flatMap(i => i.tags));
+for (const b of BOSSE) { b.sh = ` ${norm(`${b.name} ${b.mechanik} ${b.ort}`)} `; b.st = ' '; }
 
 /* ---------- Zustand ---------- */
 const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7) };
@@ -253,6 +327,7 @@ function details(i) {
     if (i.h.b && i.h.v < 10) b.push(`<p class="warn small">Nur ${i.h.v} Angebote, der Preis ist unsicher.</p>`);
   }
   if (i.u) b.push(wannTeuer(i));
+  a.push(`<button class="btn klein" data-link="${i.id}">Link zu diesem Item kopieren</button>`);
   if (i.quellen) b.push(`<h4>Weitere Quellen</h4><p class="small">${i.quellen.map(link).join(' · ')}</p>`);
   return `<div class="detail"><div class="dgrid"><div>${a.join('')}</div><div>${b.join('')}</div></div></div>`;
 }
@@ -260,7 +335,7 @@ const besterDrop = i => { const l = i.drops || [], a = l[0]; return a?.a === 'st
 function zeile(i) {
   const auf = S.auf.has(i.id);
   return `<div class="${i.u ? 'u' : ''}" data-id="${i.id}"><div class="row item ${auf ? 'auf' : ''}">${stern(i)}${icon(i)}
-    <div><button class="nm name" aria-expanded="${auf}">${esc(i.n)}</button> <span class="small muted">${esc(i.base || i.g)}</span><div>${tagsHtml(i)}</div></div>
+    <div><button class="nm name" aria-expanded="${auf}">${esc(i.n)}</button> <span class="small muted">${esc(i.base || i.g)}</span><div class="rt">${tagsHtml(i)}</div></div>
     <div class="wo small">${esc(wo(i))}</div><div class="dr">${pille(besterDrop(i))}</div><div class="r">${preis(i.p)}${teurer(i)}</div><div class="tr">${trend(i.h)}</div></div>${auf ? details(i) : ''}</div>`;
 }
 function karte(i) {
@@ -339,7 +414,7 @@ let vlWarte, vlBreite = innerWidth; addEventListener('resize', () => { if (inner
 /* ---------- Filtern ---------- */
 const imTab = (i, t) => t === 'alle' || t === 'bosse' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
 function passt(i, ohneTags) {
-  if (S.q && !S.q.split(/\s+/).every(w => i.such.includes(w))) return false;
+  if (S.q && !i.tq) return false;
   if (S.min != null && !(i.p >= S.min || i.t?.p >= S.min)) return false;   // auch teure Varianten finden
   if (S.max != null && !(i.p <= S.max)) return false;
   if (S.drop) {
@@ -349,7 +424,9 @@ function passt(i, ohneTags) {
   return ohneTags || [...S.tags].every(t => i.tags.includes(t));
 }
 const SORT = { pab:(a,b) => (b.p ?? -1) - (a.p ?? -1), pauf:(a,b) => (a.p ?? 1e9) - (b.p ?? 1e9), name:(a,b) => a.n.localeCompare(b.n), tab:(a,b) => (b.c ?? -1e9) - (a.c ?? -1e9), tauf:(a,b) => (a.c ?? 1e9) - (b.c ?? 1e9) };
-let treffer = [], gezeigt = 0;
+// Bei einer Suche: genau dieser Name, dann Treffer in Name, Kategorie oder Tag, dann der Rest. Innerhalb gilt die gewaehlte Sortierung.
+const rang = i => !S.q ? 0 : i.sn === S.qn ? 3 : i.tq;
+let treffer = [], gezeigt = 0, trenner = -1;
 const BOSSTAGS = new Set(BOSSE.map(b => b.tag));
 const gefiltert = () => !!(S.q || S.gruppe || S.drop || S.min != null || S.max != null || S.tags.size);
 // Mechanik und Boss filtern die Bosse direkt. Alle anderen Filter zeigen Bosse, die ein passendes Item droppen.
@@ -357,11 +434,11 @@ function bossTreffer() {
   const rest = [...S.tags].filter(t => !MECH.includes(t) && !BOSSTAGS.has(t)), gr = S.tab === 'bosse' ? S.gruppe : '';
   const nurName = S.q && !rest.length && !gr && !S.drop && S.min == null && S.max == null, egal = !S.q && !rest.length && !gr && !S.drop && S.min == null && S.max == null;
   return BOSSE.filter(b => [...S.tags].every(t => MECH.includes(t) ? b.mechanik === t : !BOSSTAGS.has(t) || b.tag === t)
-    && (egal || (nurName && S.q.split(/\s+/).every(w => `${b.name} ${b.mechanik} ${b.ort}`.toLowerCase().includes(w)))
+    && (egal || (nurName && b.tq)
       || b.drops.some(([n]) => { const i = nachName.get(n); return i && (!gr || i.g === gr) && passt(i, true) && rest.every(t => i.tags.includes(t)); })));
 }
 
-function zeichne() {
+function zeichne(neuerSchritt) {
   $('#nav').innerHTML = TABS.map(([k, n]) => { const z = k === 'bosse' ? bossTreffer().length : ITEMS.filter(i => imTab(i, k) && passt(i)).length;
     const breite = (k === 'bosse' ? BOSSE.length : ITEMS.filter(i => imTab(i, k)).length).toLocaleString('de-DE').length; // feste Breite, damit die Leiste beim Filtern nicht umbricht
     return `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${esc(n)}<span class="z" style="min-width:${breite}ch">${z.toLocaleString('de-DE')}</span></button>`; }).join('');
@@ -369,8 +446,9 @@ function zeichne() {
   const basis = ITEMS.filter(i => imTab(i, S.tab)), gr = [...new Set(basis.map(i => i.g))].sort();
   if (S.gruppe && !gr.includes(S.gruppe)) S.gruppe = '';
   $('#gruppe').innerHTML = '<option value="">Alle Kategorien</option>' + gr.map(g => `<option ${g === S.gruppe ? 'selected' : ''}>${esc(g)}</option>`).join('');
-  treffer = basis.filter(i => (!S.gruppe || i.g === S.gruppe) && passt(i)).sort((a, b) => SORT[S.sort](a, b) || a.n.localeCompare(b.n));
-  zeichneTags(basis);
+  treffer = basis.filter(i => (!S.gruppe || i.g === S.gruppe) && passt(i)).sort((a, b) => rang(b) - rang(a) || SORT[S.sort](a, b) || a.n.localeCompare(b.n));
+  trenner = S.q ? treffer.findIndex(i => i.tq === 1) : -1;
+  zeichneTags(basis); zeichneAktiv();
   // Reiter Bosse: gleiche Filter wie ueberall, darunter erst die Bosse und bei aktivem Filter auch die Items.
   const boss = S.tab === 'bosse', bl = boss ? bossTreffer() : [], items = !boss || gefiltert();
   $('#boss-bereich').hidden = !bl.length; $('#boss-bereich').innerHTML = bl.length ? bosseHtml(bl) + (items && treffer.length ? '<h2>Items</h2>' : '') : '';
@@ -378,13 +456,14 @@ function zeichne() {
   $('#reset').disabled = !(S.q || S.gruppe || S.drop || S.min != null || S.max != null || $('#pmin').value || $('#pmax').value || S.tags.size || S.alleTags || S.auf.size || S.sort !== 'pab' || S.einheit !== 'auto' || S.ansicht !== 'tabelle');
   $('#liste').className = S.ansicht === 'karten' ? 'grid' : '';
   const leer = S.tab === 'fav' && !S.fav.size ? 'Noch keine Favoriten. Klicke bei einem Item auf den Stern.' : 'Keine Items gefunden. Lockere die Filter oder suche etwas anderes.';
+  adresse(neuerSchritt); insBild($('#nav'), '[aria-selected=true]'); insBild($('#kacheln'), '[aria-pressed=true]');
   if (!items || (!treffer.length && bl.length)) { $('#liste').innerHTML = ''; gezeigt = treffer.length; return; }
   $('#liste').innerHTML = !treffer.length ? `<div class="leer" style="grid-column:1/-1">${leer}</div>` : S.ansicht === 'karten' ? '' : '<div class="row kopf"><span></span><span></span><span>Item</span><span class="wo">Fundort</span><span class="dr">Dropchance</span><span class="r">Preis</span><span class="tr r">7 Tage</span></div>';
   gezeigt = 0; mehr();
 }
 function mehr() {
   if (gezeigt >= treffer.length) return;
-  $('#liste').insertAdjacentHTML('beforeend', treffer.slice(gezeigt, gezeigt += 60).map(S.ansicht === 'karten' ? karte : zeile).join('')); vlNeu();
+  $('#liste').insertAdjacentHTML('beforeend', treffer.slice(gezeigt, gezeigt + 60).map((i, n) => (gezeigt + n === trenner && trenner > 0 ? '<div class="trenner">Nur in Beschreibung oder Fundort gefunden</div>' : '') + (S.ansicht === 'karten' ? karte : zeile)(i)).join('')); gezeigt += 60; vlNeu();
 }
 function zeichneTags(basis) {
   const z = {}; for (const i of treffer) for (const t of i.tags) z[t] = (z[t] || 0) + 1;
@@ -397,8 +476,26 @@ function zeichneTags(basis) {
   const uebrig = [...S.tags].filter(t => !MECH.includes(t)), frei = {}, mit = {};
   for (const i of basis) if ((!S.gruppe || i.g === S.gruppe) && passt(i, true)) { const m = uebrig.every(t => i.tags.includes(t)); for (const t of i.tags) { frei[t] = (frei[t] || 0) + 1; if (m) mit[t] = (mit[t] || 0) + 1; } }
   const kacheln = MECH.filter(t => alle.has(t)).map(t => { const an = S.tags.has(t), n = mit[t] || frei[t] || 0, src = ITEMS.find(i => i.n === MECH_ICON[t])?.ic;
-    return `<button class="kachel" data-kachel="${esc(t)}" data-allein="${mit[t] ? '' : 1}" aria-pressed="${an}" ${n || an ? '' : 'disabled'}>${src ? `<img src="${esc(bild(src))}" alt="">` : ''}<span><b>${esc(t)}</b><i>${n} ${n === 1 ? 'Item' : 'Items'}</i></span></button>`; }).join('');
-  $('#tags').innerHTML = (kacheln ? `<div class="kacheln" role="group" aria-label="Mechanik">${kacheln}</div>` : '') + reihe('Boss', [...bossTags].sort()) + reihe('Art', rest, 14);
+    return `<button class="kachel" data-kachel="${esc(t)}" data-allein="${mit[t] ? '' : 1}" aria-pressed="${an}" ${n || an ? '' : 'disabled'}>${src ? `<img src="${esc(bild(src))}" alt="">` : ''}<span><b>${esc(t)}</b><i title="${n} ${n === 1 ? 'Item' : 'Items'}">${n}</i></span></button>`; }).join('');
+  $('#kacheln').innerHTML = kacheln;
+  $('#tags').innerHTML = reihe('Boss', [...bossTags].sort()) + reihe('Art', rest, 14);
+}
+// Gesetzte Filter als Knoepfe ueber der Liste, ein Klick nimmt den Filter weg.
+function zeichneAktiv() {
+  const l = [], zahlDe = n => n.toLocaleString('de-DE', {maximumFractionDigits:6});
+  if (S.gruppe) l.push(['gruppe', S.gruppe]);
+  if (S.drop) l.push(['drop', 'Drop: ' + $('#drop').selectedOptions[0].text]);
+  if (S.min != null) l.push(['min', `ab ${zahlDe(S.min)} Divine`]);
+  if (S.max != null) l.push(['max', `bis ${zahlDe(S.max)} Divine`]);
+  $('#aktiv').innerHTML = [...l.map(([k, t]) => `<button class="chip" data-weg="${k}" aria-pressed="true" title="Filter entfernen">${esc(t)} ×</button>`), ...[...S.tags].map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="true" title="Filter entfernen">${esc(t)} ×</button>`)].join('');
+  const n = [S.drop, S.min != null, S.max != null, ...[...S.tags].map(t => !MECH.includes(t))].filter(Boolean).length;
+  $('#mehr').textContent = n ? `Filter (${n})` : 'Filter'; $('#mehr').classList.toggle('an', n > 0);
+  $('#korr').hidden = !(S.q && S.korr?.length); $('#korr').textContent = S.q && S.korr?.length ? S.korr.map(([a, b]) => `„${a}“ gibt es nicht, gesucht wird „${b}“.`).join(' ') : '';
+}
+// Am Handy: gewaehlten Reiter oder gewaehlte Mechanik in den sichtbaren Teil der Wischzeile holen.
+function insBild(zeile, wahl) {
+  const el = zeile.querySelector(wahl); if (!el || zeile.scrollWidth <= zeile.clientWidth) return;
+  const a = zeile.getBoundingClientRect(), b = el.getBoundingClientRect(); if (b.left < a.left || b.right > a.right) zeile.scrollLeft += b.left - a.left - 14;
 }
 function bosseHtml(liste) {
   return `<h2 style="margin-top:0">Bosse</h2><div class="bossgrid">${liste.map(b => {
@@ -410,20 +507,47 @@ function bosseHtml(liste) {
       ${d.map(([n, i, e]) => i ? `<button class="drop ${i.u ? 'u' : ''}" data-zeige="${i.id}">${icon(i, 's')}<span class="dn">${esc(n)}</span>${pille(e)}<span style="text-align:right">${preis(i.p)}</span></button>` : `<div class="drop"><span class="icon s">?</span><span>${esc(n)}</span>${pille(e)}<span style="text-align:right">${preis(null)}</span></div>`).join('')}</div>`; }).join('')}</div>`;
 }
 
+/* ---------- Adresse ---------- */
+// Reiter, Suche und Filter stehen hinter dem # in der Adresse: Neuladen, Zurueck-Knopf und verschickte Links behalten die Ansicht.
+function adresse(neuerSchritt) {
+  const p = new URLSearchParams(), rein = (k, v) => { if (v !== '' && v != null) p.set(k, v); };
+  rein('reiter', S.tab === 'alle' ? '' : S.tab); rein('suche', S.q); rein('kategorie', S.gruppe); rein('drop', S.drop); rein('ab', S.min); rein('bis', S.max); rein('sort', S.sort === 'pab' ? '' : S.sort);
+  for (const t of S.tags) p.append('tag', t);
+  if (S.auf.size < 4) for (const id of S.auf) p.append('offen', id);
+  const h = p.size ? '#' + p : ''; if (h === location.hash) return;
+  try { history[neuerSchritt ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + h); } catch {}
+}
+function ausAdresse() {
+  const p = new URLSearchParams(location.hash.slice(1)), z = k => { const v = parseFloat(p.get(k)); return isNaN(v) ? null : v; };
+  clearTimeout(warte); leeren(); S.auf.clear(); S.vorher = null;
+  S.tab = TABS.some(t => t[0] === p.get('reiter')) ? p.get('reiter') : 'alle'; S.gruppe = p.get('kategorie') || ''; S.sort = Object.hasOwn(SORT, p.get('sort')) ? p.get('sort') : 'pab';
+  S.q = $('#q').value = (p.get('suche') || '').trim(); S.min = z('ab'); S.max = z('bis'); $('#pmin').value = S.min == null ? '' : String(S.min).replace('.', ','); $('#pmax').value = S.max == null ? '' : String(S.max).replace('.', ',');
+  $('#drop').value = p.get('drop') || ''; if ($('#drop').selectedIndex < 0) $('#drop').value = ''; S.drop = $('#drop').value; $('#sort').value = S.sort;
+  for (const t of p.getAll('tag')) if (ALLETAGS.has(t) && !(MECH.includes(t) && [...S.tags].some(x => MECH.includes(x)))) S.tags.add(t);
+  for (const id of p.getAll('offen')) if (nachId.has(id)) S.auf.add(id);
+  if (S.q) suche();
+}
+addEventListener('popstate', () => { ausAdresse(); zeichne(); });
+
 /* ---------- Bedienung ---------- */
+function filterAuf(an) { $('#panel').hidden = !an; $('#mehr').setAttribute('aria-expanded', an); $('#liste-bereich').classList.toggle('filterauf', an); }
 function setzeTab(t) { S.tab = t; S.gruppe = ''; }
 function leeren() { S.q = ''; S.gruppe = ''; S.drop = ''; S.min = S.max = null; S.tags.clear(); for (const id of ['#q','#pmin','#pmax','#drop']) $(id).value = ''; }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'), d = b?.dataset || {};
   if (e.target.closest('a')) return;
-  if (d.tab) { S.vorher = null; setzeTab(d.tab); return zeichne(); }
+  if (d.tab) { S.vorher = null; setzeTab(d.tab); return zeichne(true); }
   if (d.stern) { S.fav.has(d.stern) ? S.fav.delete(d.stern) : S.fav.add(d.stern); merke('fav', [...S.fav]); if (S.tab === 'fav') return zeichne();
     b.setAttribute('aria-pressed', S.fav.has(d.stern)); $('#nav [data-tab=fav] .z').textContent = ITEMS.filter(i => S.fav.has(i.id) && passt(i)).length; return; }
   if (d.mehr) { S.alleTags = !S.alleTags; return zeichne(); }
-  if (d.kachel) { const an = S.tags.has(d.kachel); for (const t of [...S.tags]) if (MECH.includes(t) || (d.allein && !an)) S.tags.delete(t); if (!an) S.tags.add(d.kachel); return zeichne(); }
+  if (d.kachel) { const an = S.tags.has(d.kachel); for (const t of [...S.tags]) if (MECH.includes(t) || (d.allein && !an)) S.tags.delete(t); if (!an) S.tags.add(d.kachel); return zeichne(true); }
   if (d.tag) { S.tags.has(d.tag) ? S.tags.delete(d.tag) : S.tags.add(d.tag); return zeichne(); }
-  if (d.mech) { leeren(); S.tags.add(d.mech); zeichne(); return scrollTo(0, 0); }
-  if (d.zeige) { leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = 'bosse'; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value.toLowerCase(); zeichne(); return scrollTo(0, 0); }
+  if (d.mech) { leeren(); S.tags.add(d.mech); zeichne(true); return scrollTo(0, 0); }
+  if (d.zeige) { leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = 'bosse'; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value; suche(); zeichne(true); return scrollTo(0, 0); }
+  if (d.weg) { if (d.weg === 'gruppe' || d.weg === 'drop') S[d.weg] = ''; else { S[d.weg] = null; $('#p' + d.weg).value = ''; } if (d.weg === 'drop') $('#drop').value = ''; return zeichne(); }
+  if (d.link) { const i = nachId.get(d.link), url = location.href.split('#')[0] + '#' + new URLSearchParams({suche:i.n, offen:i.id});
+    return void (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => { b.textContent = 'Link kopiert'; }, () => { prompt('Link zum Kopieren:', url); }); }
+  if (b?.id === 'mehr') { const an = $('#panel').hidden; filterAuf(an); merke('filterauf', an); const o = $('#liste-bereich').getBoundingClientRect().top; if (an && o < 0) scrollBy(0, o); return; }
   if (b?.id === 'reset') { // Werkseinstellungen, nur Reiter und Favoriten bleiben
     leeren(); S.auf.clear(); S.alleTags = false; S.sort = $('#sort').value = 'pab'; S.einheit = 'auto'; S.ansicht = 'tabelle'; merke('einheit', S.einheit); merke('ansicht', S.ansicht);
     if (S.vorher) { setzeTab(S.vorher); S.vorher = null; } return zeichne(); }
@@ -433,7 +557,7 @@ document.addEventListener('click', e => {
   // Zeile oder Karte auf- und zuklappen
   const kopf = e.target.closest('.row.item') || (b?.classList.contains('nm') && b);
   const el = kopf && kopf.closest('[data-id]'); if (!el || getSelection().toString()) return;
-  const id = el.dataset.id; S.auf.has(id) ? S.auf.delete(id) : S.auf.add(id); if (S.auf.size) $('#reset').disabled = false;
+  const id = el.dataset.id; S.auf.has(id) ? S.auf.delete(id) : S.auf.add(id); if (S.auf.size) $('#reset').disabled = false; adresse();
   const t = document.createElement('template'); t.innerHTML = (S.ansicht === 'karten' ? karte : zeile)(nachId.get(id)).trim();
   const neu = t.content.firstChild, fokus = el.contains(document.activeElement); el.replaceWith(neu); vlNeu(); if (fokus) neu.querySelector('.nm').focus({preventScroll:true});
 });
@@ -446,11 +570,11 @@ document.addEventListener('input', e => {
   }
 });
 let warte; $('#q').addEventListener('input', () => { clearTimeout(warte); warte = setTimeout(() => {
-  const neu = $('#q').value.trim().toLowerCase();
+  const neu = $('#q').value.trim(); if (neu === S.q) return;
   // Eine neue Suche geht ueber alle Reiter, beim Leeren geht es zurueck.
   if (neu && !S.q && S.tab !== 'alle' && S.tab !== 'bosse') { S.vorher = S.tab; setzeTab('alle'); }
   if (!neu && S.q && S.vorher && S.tab === 'alle') { setzeTab(S.vorher); S.vorher = null; }
-  S.q = neu; zeichne(); }, 120); });
+  S.q = neu; if (neu) suche(); zeichne(); }, 120); });
 $('#drop').innerHTML = '<option value="">Jede Dropchance</option>' + STUFEN.map(s => `<option>${s}</option>`).join('') + '<option value="~">Mit Schätzwert</option><option value="?">Unbekannt</option>';
 $('#gruppe').onchange = e => { S.gruppe = e.target.value; zeichne(); };
 $('#drop').onchange = e => { S.drop = e.target.value; zeichne(); };
@@ -461,8 +585,9 @@ new IntersectionObserver(x => { if (x[0].isIntersecting) mehr(); }, {rootMargin:
 document.querySelectorAll('[data-orb]').forEach(b => { b.innerHTML = cur(b.dataset.orb); });
 const std = P.updated ? (Date.now() - new Date(P.updated)) / 36e5 : null;
 $('#stand').innerHTML = std == null ? `<span class="warn">Keine Preise geladen. ${location.protocol === 'file:' ? 'Starte die Seite über Start.bat.' : 'Lade die Seite in ein paar Minuten neu.'}</span>`
-  : `${esc(P.league)} · Preise vom ${new Date(P.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}${P.rates ? ` · 1 ${cur('div')} = ${zahl(P.rates.chaos)} ${cur('chaos')} = ${zahl(P.rates.exalted)} ${cur('ex')}` : ''}${std > 24 ? ' · <span class="warn">älter als ein Tag' + (location.protocol !== 'file:' ? '' : ', Start.bat holt neue') + '</span>' : ''}`;
-zeichne();
+  : `<span class="liga">${esc(P.league)} · </span>Preise vom ${new Date(P.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}${P.rates ? ` · 1 ${cur('div')} = ${zahl(P.rates.chaos)} ${cur('chaos')} = ${zahl(P.rates.exalted)} ${cur('ex')}` : ''}${std > 24 ? ' · <span class="warn">älter als ein Tag' + (location.protocol !== 'file:' ? '' : ', Start.bat holt neue') + '</span>' : ''}`;
+if (innerWidth > 900 && lies('filterauf', false)) filterAuf(true);
+ausAdresse(); zeichne();
 </script>
 </body>
 </html>
