@@ -250,7 +250,7 @@ for (const i of ITEMS) {
   if (i.g === 'Tablet') i.g = 'Tablets';
   // sh: Name, Basis, Kategorie, Tags. st: alles Uebrige. Treffer in sh stehen in der Liste oben.
   i.sn = norm(i.n); i.sh = ` ${norm([i.n, i.base, i.g, i.tags.join(' '), i.tags.includes("Atziri's Temple") ? 'Vaal Temple Vaal Ruins' : ''].join(' '))} ${i.sn.replace(/ /g, '')} `;
-  i.st = ` ${norm([i.wo, i.de, (i.teuer||[]).join(' '), (i.txt||[]).join(' '), [].concat(i.liste||[]).map(l => l.k === 2 ? '' : l.k ? l.z.filter(z => Array.isArray(z) && z.length > 1).map(z => z[0] + ' ' + (z[3] || '')).join(' ') : l.z.flat().join(' ')).join(' '), (i.drops||[]).map(d => d.q).join(' ')].join(' '))} `;
+  i.st = ` ${norm([i.wo, i.de, (i.teuer||[]).join(' '), (i.txt||[]).join(' '), [].concat(i.liste||[]).map(l => l.k === 2 ? '' : l.k ? l.z.filter(z => Array.isArray(z) && z.length > 1).map(z => z[0] + ' ' + (z[3] || '')).join(' ') : l.z.flat().join(' ')).join(' '), (i.drops||[]).map(d => d.q).join(' '), i.rune ? `Aldur's Legacy ${i.rune.n} ${i.rune.w} ${i.rune.b}` : ''].join(' '))} `;
 }
 const nachId = new Map(ITEMS.map(i => [i.id, i])), ALLETAGS = new Set(ITEMS.flatMap(i => i.tags));
 for (const b of BOSSE) { b.sh = ` ${norm(`${b.name} ${b.mechanik} ${b.ort}`)} `; b.st = ' '; }
@@ -284,6 +284,7 @@ const pille = d => d ? `<span class="pill ${d.a}" title="${TITEL[d.a] || ''}">${
 const stern = i => `<button class="stern" data-stern="${i.id}" aria-pressed="${S.fav.has(i.id)}" aria-label="${esc(i.n)} als Favorit merken" title="Favorit">★</button>`;
 const tagsHtml = i => i.tags.map(t => `<button class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join(' ');
 const wo = i => i.wo || (i.drops ? [...new Set(i.drops.map(d => d.q))].join(', ') : '');
+const itemLink = i => esc('#' + new URLSearchParams({suche:i.n, offen:i.id}));
 const link = s => s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : '';
 
 const variante = (i, l) => l.b?.match(RUNE)?.[0].trim() || (i.pl.some(x => RUNE.test(x.b)) ? 'Normal' : l.b || l.t);
@@ -315,8 +316,11 @@ function details(i) {
     if (typeof z === 'string') return `<div class="voll"><dd>${esc(z)}</dd></div>`;
     if (z.length === 1) return `<h4>${esc(z[0])}</h4>`;
     const [n, w, x, tag] = z, dd = `<dd>${esc(w)}${x ? `<div class="small muted">${esc(x)}</div>` : ''}</dd>`;
-    return n ? `<div><dt>${esc(n)}${tag ? `<div class="small muted">${esc(tag)}</div>` : ''}</dt>${dd}</div>` : `<div class="voll">${dd}</div>`;
+    const u = l.p && nachName.get(n);   // Liste mit Preis und Link des genannten Items
+    return n ? `<div><dt>${u ? `<a href="${itemLink(u)}">${esc(n)}</a><div class="small">${preis(u.p)}</div>` : esc(n)}${tag ? `<div class="small muted">${esc(tag)}</div>` : ''}</dt>${dd}</div>` : `<div class="voll">${dd}</div>`;
   }).join('')}</dl><p class="small muted">Quellen: ${l.s.map(link).join(' · ')}</p></div></details>`);
+  if (i.rune) { const x = i.rune, al = nachId.get('aldurs-legacy');
+    a.push(`<h4>Mit ${al ? `<a href="${itemLink(al)}">Aldur's Legacy</a>` : "Aldur's Legacy"} wird daraus</h4><p><b>${esc(x.n)}</b> <span class="small muted">Rune für: ${esc(x.o)}</span></p><p class="spiel">${esc(x.w)}<br>Bonded: ${esc(x.b)}</p><p class="small muted">Das Unique wird dabei zerstört.${x.i ? ' ' + esc(x.i) : ''} Quelle: ${link({label:"poe2db: Aldur's Legacy", url:'https://poe2db.tw/us/Aldurs_Legacy'})}</p>`); }
   if (i.hinweis?.length) a.push(`<h4>Gut zu wissen</h4><ul>${i.hinweis.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`);
   if (!i.de && !i.txt?.length) a.push('<h4>Funktion</h4><p class="muted">Noch nicht beschrieben.</p>');
   b.push(`<h4>Fundort</h4><p>${wo(i) ? esc(wo(i)) : '<span class="muted">Noch nicht recherchiert.</span>'}</p>`);
@@ -535,7 +539,9 @@ function setzeTab(t) { S.tab = t; S.gruppe = ''; }
 function leeren() { S.q = ''; S.gruppe = ''; S.drop = ''; S.min = S.max = null; S.tags.clear(); for (const id of ['#q','#pmin','#pmax','#drop']) $(id).value = ''; }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'), d = b?.dataset || {};
-  if (e.target.closest('a')) return;
+  const a = e.target.closest('a');
+  if (a?.getAttribute('href').startsWith('#') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); try { history.pushState(null, '', a.getAttribute('href')); } catch { return; } ausAdresse(); zeichne(); return scrollTo(0, 0); }
+  if (a) return;
   if (d.tab) { S.vorher = null; setzeTab(d.tab); return zeichne(true); }
   if (d.stern) { S.fav.has(d.stern) ? S.fav.delete(d.stern) : S.fav.add(d.stern); merke('fav', [...S.fav]); if (S.tab === 'fav') return zeichne();
     b.setAttribute('aria-pressed', S.fav.has(d.stern)); $('#nav [data-tab=fav] .z').textContent = ITEMS.filter(i => S.fav.has(i.id) && passt(i)).length; return; }
