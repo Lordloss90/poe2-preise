@@ -5,6 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PoE2 Preise & Drops</title>
+<meta name="theme-color" content="#1a1712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1712'/%3E%3Cpath d='M16 4 27 16 16 28 5 16z' fill='%23c9a45c'/%3E%3Cpath d='M16 4 21 16 16 28 11 16z' fill='%23f0d9a0'/%3E%3C/svg%3E">
 <style>
 :root { --bg:#0f1013; --panel:#17191e; --panel2:#1e2128; --line:#2b2f38; --text:#e6e3dc; --muted:#9a978f; --gold:#c9a45c; --purple:#b9a3ef; --good:#6fbf73; --warn:#e0b35a; --bad:#e07a6a; --blue:#7fb0e0; }
 * { box-sizing:border-box; }
@@ -112,6 +114,23 @@ h2 { font-size:18px; margin:22px 0 10px; }
 button.drop:hover .dn { color:var(--gold); }
 .leer { padding:40px 0; text-align:center; color:var(--muted); }
 footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
+/* Ueberblick auf der Startseite */
+.ueber { margin:10px 0 0; } .ueberkopf { display:flex; gap:8px 12px; align-items:center; flex-wrap:wrap; } .ueberkopf .auf { background:none; border:0; padding:4px 0; font-weight:650; color:var(--gold); } .ueberkopf .seg button { padding:3px 10px; font-size:13px; }
+.uebergrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:6px; }
+.ub { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px 6px; min-width:0; } .ub h3 { margin:0 0 2px; font-size:14px; color:var(--muted); font-weight:500; } .ub p { margin:6px 0; }
+.ubz { display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:0 8px; align-items:center; width:100%; min-height:40px; background:none; border:0; border-top:1px solid #22252c; padding:3px 0; text-align:left; font-size:14px; }
+.ubz:hover .ubn { color:var(--gold); } .ubz img:not(.cur) { width:28px; height:28px; object-fit:contain; } .ubn { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .ubz > span:last-child { text-align:right; line-height:1.3; } .ubz small { display:block; font-size:12px; } .ubz .p { font-weight:400; color:var(--muted); }
+/* Boss-Rechner */
+.rechnen #mehr, .rechnen #gruppe, .rechnen #sort, .rechnen #ansicht, .rechnen .panel, .rechnen .kacheln, .rechnen .info, .rechnen #liste, .rechnen #boss-bereich { display:none; }
+.rkopf { display:flex; justify-content:space-between; align-items:end; gap:8px 24px; flex-wrap:wrap; margin:14px 0 10px; } .rkopf h2 { margin:0 0 4px; } .rkopf p { margin:0; max-width:760px; }
+.rz { display:grid; grid-template-columns:minmax(200px,1.6fr) repeat(4,minmax(90px,1fr)) 190px; gap:12px; align-items:center; padding:9px 10px; border-bottom:1px solid #22252c; }
+.rz.kopf { color:var(--muted); font-size:13px; padding:4px 10px; } .rz .r { text-align:right; } .rz.klick { cursor:pointer; } .rz.klick:hover, .rz.auf { background:var(--panel); } .rz i { display:none; } .rz .nm { font-weight:650; }
+.plus .p, .plus { color:var(--good); } .minus .p, .minus { color:var(--bad); } .pill.gut { color:var(--good); border-color:#33563a; } .pill.glueck { color:var(--warn); border-color:#6b5730; } .pill.schlecht { color:var(--bad); border-color:#6b3a32; }
+.rd { background:var(--panel); border-bottom:1px solid var(--line); padding:4px 14px 14px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:8px 28px; } .rd h4 { margin:10px 0 4px; font-size:13px; color:var(--muted); font-weight:500; } .rd p { margin:0 0 8px; } .rd ul { margin:0 0 8px; padding-left:18px; }
+.rdz { display:grid; grid-template-columns:34px minmax(0,1fr) 74px 104px 92px; gap:9px; align-items:center; border-top:1px solid #22252c; padding:3px 0; font-size:14px; } .rdz.kopf { border:0; color:var(--muted); font-size:12px; } .rdz .r { text-align:right; } .rdz .icon.s { width:34px; height:34px; } .rdz .icon.s img { max-width:30px; max-height:30px; }
+.rdz .nm { min-width:0; } .rdz .nm:hover { color:var(--gold); } .eigen { width:100%; text-align:right; padding:3px 8px !important; font-variant-numeric:tabular-nums; } .eigen.gesetzt { border-color:var(--gold); color:var(--gold); }
+/* Merkliste */
+.merk { display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; margin-top:3px; font-size:13px; cursor:default; } .row > .merk { grid-column:3/-1; margin-top:-8px; } .merk .eigen { width:84px; } .merk label { display:inline-flex; gap:6px; align-items:center; color:var(--muted); }
 @media (max-width:900px) {
   header { padding-left:14px; padding-right:14px; } main { padding:0 14px 30px; }
   header { padding-top:10px; } h1 { font-size:20px; } .top { gap:0 16px; } .liga { display:none; }
@@ -123,9 +142,12 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   .chip { padding:5px 12px; } .tagrow > span, .tagrow > .pl { width:100%; margin-left:0; }
   .row { grid-template-columns:34px 52px minmax(0,1fr) auto; gap:0 10px; padding:8px 0; } .row .wo, .row .dr, .row.kopf, .row .tr svg { display:none; }
   .row > * { grid-row:1/3; } .row .r { grid-row:1; align-self:end; } .row .tr { grid-row:2; align-self:start; } .row .tr:empty { display:none; } .row .tr:empty, .row .r:has(+ .tr:empty) { grid-row:1/3; align-self:center; }
-  .row:not(.auf) .rt { display:none; } .stern { padding:12px 6px; }
+  .row:not(.auf) .rt { display:none; } .stern { padding:12px 6px; } .row > .merk { grid-row:3; grid-column:1/-1; margin:4px 0 0 6px; }
   .arten { width:auto; } .arten button { padding:10px 6px; flex:1 1 auto; } .arten .muted { display:none; }
   .detail { padding-left:14px; } .liste dl > div { grid-template-columns:1fr; } .dgrid, .bossgrid, .grid { grid-template-columns:minmax(0,1fr); }
+  .uebergrid { display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; margin:6px -14px 0; padding:0 14px; } .uebergrid::-webkit-scrollbar { display:none; } .ub { flex:0 0 84%; scroll-snap-align:center; } .ubz { min-height:44px; } .ueberkopf .auf { min-height:40px; } .ueberkopf .seg button { padding:8px 12px; }
+  .rz { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 10px; padding:10px 4px; } .rz.kopf { display:none; } .rz > :first-child { grid-column:1/-1; } .rz .r { text-align:left; } .rz i { display:block; font-style:normal; color:var(--muted); font-size:12px; font-weight:400; } .rz .og { display:none; } .rz > :last-child { grid-column:1/-1; }
+  .rd { grid-template-columns:minmax(0,1fr); padding:4px 8px 14px; } .rdz { grid-template-columns:34px minmax(0,1fr) 54px 78px; gap:8px; } .rdz > :last-child { display:none; } .eigen { min-height:38px; padding:3px 6px !important; } .rkopf .seg button { padding:10px 14px; }
   .drop { grid-template-columns:42px minmax(0,1fr) auto auto; } .drop .pill { white-space:normal; max-width:120px; border-radius:10px; }
 }
 </style>
@@ -155,7 +177,9 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
       <div class="tags" id="tags"></div>
     </div>
     <div class="kacheln" id="kacheln" role="group" aria-label="Mechanik"></div>
-    <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Favoriten bleiben.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
+    <section class="ueber" id="ueber" aria-label="Überblick" hidden></section>
+    <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Merkliste bleibt.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
+    <div id="rechner" hidden></div>
     <div id="boss-bereich" hidden></div>
     <div id="liste"></div><div id="ende"></div>
   </div>
@@ -168,7 +192,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = window.PRICES || {lines:[], rates:null}, ITEMS = window.ITEMS || [], BOSSE = (window.BOSSE || {bosse:[]}).bosse;
-const TABS = [['alle','Alle'],['craft','Crafting & Currency'],['uniques','Uniques'],['gems','Support Gems'],['keys','Tablets & Keys'],['bosse','Bosse & Mechaniken'],['fav','★ Favoriten']];
+const TABS = [['alle','Alle'],['craft','Crafting & Currency'],['uniques','Uniques'],['gems','Support Gems'],['keys','Tablets & Keys'],['bosse','Bosse & Mechaniken'],['rechner','Boss-Rechner'],['fav','★ Merkliste']];
 const STUFEN = ['Garantiert','Very Common','Common','Uncommon','Rare','Very Rare','Extremely Rare'];
 const MECH = ['Abyss','Breach','Ritual','Delirium','Expedition','Trial of the Sekhemas','Trial of Chaos',"Atziri's Temple",'Conquerors','Anomaly Map','Corrupted Nexus','Pinnacle'];
 // Item, dessen Icon auf der Mechanik-Kachel steht
@@ -258,7 +282,7 @@ const nachId = new Map(ITEMS.map(i => [i.id, i])), ALLETAGS = new Set(ITEMS.flat
 for (const b of BOSSE) { b.sh = ` ${norm(`${b.name} ${b.mechanik} ${b.ort}`)} `; b.st = ' '; }
 
 /* ---------- Zustand ---------- */
-const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7) };
+const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7), kills:lies('kills',1), eigen:lies('eigen',{}), merk:lies('merk',{}), rauf:new Set(), ueber:lies('ueber',true), spanne:lies('spanne',1) };
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'craft';
 
 /* ---------- Darstellung ---------- */
@@ -273,6 +297,10 @@ function preis(p) {
   const w = e === 'div' ? p : e === 'chaos' ? p * r.chaos : p * r.exalted;
   return `<span class="p">${zahl(w)} ${cur(e)}</span>`;
 }
+// Handelsitems: v = gehandelter Wert in Divine pro Stunde. Uniques und Tablets: v = Zahl der Angebote.
+const handel = l => !/^Unique|Tablets/.test(l.t), duenn = i => !!i.h && (handel(i.h) ? i.h.p > 0 && i.h.v / i.h.p < 5 : i.h.v < 10);
+const menge = n => n < 1 ? 'weniger als 1' : n < 10 ? n.toLocaleString('de-DE', {maximumFractionDigits:1}) : Math.round(+n.toPrecision(3)).toLocaleString('de-DE');
+const unsicher = i => duenn(i) ? ` <span class="warn" title="${handel(i.h) ? 'Wird kaum gehandelt' : 'Wenige Angebote'}, der Preis ist unsicher.">?</span>` : '';
 function kurve(s, b = 46, h = 20) {
   const d = (s || []).filter(x => x != null); if (d.length < 2) return '';
   const lo = Math.min(...d), hi = Math.max(...d), sp = hi - lo || 1;
@@ -283,7 +311,7 @@ const trend = (l, b, h) => !l || l.c == null ? '' : `<span class="trend ${l.c >=
 const icon = (i, k = '') => { const src = i.ic ? bild(i.ic) : i.img; return `<span class="icon ${k}">${src ? `<img loading="lazy" src="${esc(src)}" alt="" onerror="this.replaceWith('?')">` : '?'}</span>`; };
 const TITEL = {belegt:'Durch Quellen belegt', schaetzung:'Schätzung aus Stichprobe oder Community', stufe:'Seltenheitsstufe laut Maxroll', unbekannt:'Keine Angabe gefunden', info:'Drop an eine Bedingung geknüpft'};
 const pille = d => d ? `<span class="pill ${d.a}" title="${TITEL[d.a] || ''}">${esc(d.t)}</span>` : '';
-const stern = i => `<button class="stern" data-stern="${i.id}" aria-pressed="${S.fav.has(i.id)}" aria-label="${esc(i.n)} als Favorit merken" title="Favorit">★</button>`;
+const stern = i => `<button class="stern" data-stern="${i.id}" aria-pressed="${S.fav.has(i.id)}" aria-label="${esc(i.n)} auf die Merkliste setzen" title="Merken">★</button>`;
 const tagsHtml = i => i.tags.map(t => `<button class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join(' ');
 const wo = i => i.wo || (i.drops ? [...new Set(i.drops.map(d => d.q))].join(', ') : '');
 const itemLink = i => esc('#' + new URLSearchParams({suche:i.n, offen:i.id}));
@@ -338,7 +366,8 @@ function details(i) {
   if (i.req) b.push(`<h4>Voraussetzung</h4><p>${esc(i.req)}</p>`);
   if (i.h) {
     b.push(`<h4>Preisverlauf in ${cur(vlOrb(i.h))}</h4><div class="vl" data-vl="${i.id}"></div>`);
-    if (i.h.b && i.h.v < 10) b.push(`<p class="warn small">Nur ${i.h.v} Angebote, der Preis ist unsicher.</p>`);
+    if (handel(i.h)) b.push(`<p class="small ${duenn(i) ? 'warn' : 'muted'}">Handel: ${genau(i.h.v)} ${cur('div')} pro Stunde${i.h.p ? `, etwa ${menge(i.h.v / i.h.p)} Stück` : ''}.${duenn(i) ? ' Das ist sehr wenig, der Preis ist unsicher.' : ''}</p>`);
+    else if (duenn(i)) b.push(`<p class="warn small">Nur ${i.h.v} ${i.h.v === 1 ? 'Angebot' : 'Angebote'}, der Preis ist unsicher.</p>`);
   }
   if (i.u) b.push(wannTeuer(i));
   a.push(`<button class="btn klein" data-link="${i.id}">Link zu diesem Item kopieren</button>`);
@@ -350,11 +379,11 @@ function zeile(i) {
   const auf = S.auf.has(i.id);
   return `<div class="${i.u ? 'u' : ''}" data-id="${i.id}"><div class="row item ${auf ? 'auf' : ''}">${stern(i)}${icon(i)}
     <div><button class="nm name" aria-expanded="${auf}">${esc(i.n)}</button> <span class="small muted">${esc(i.base || i.g)}</span><div class="rt">${tagsHtml(i)}</div></div>
-    <div class="wo small">${esc(wo(i))}</div><div class="dr">${pille(besterDrop(i))}</div><div class="r">${preis(i.p)}${teurer(i)}</div><div class="tr">${trend(i.h)}</div></div>${auf ? details(i) : ''}</div>`;
+    <div class="wo small">${esc(wo(i))}</div><div class="dr">${pille(besterDrop(i))}</div><div class="r">${preis(i.p)}${unsicher(i)}${teurer(i)}</div><div class="tr">${trend(i.h)}</div>${merkZeile(i)}</div>${auf ? details(i) : ''}</div>`;
 }
 function karte(i) {
   const auf = S.auf.has(i.id), kurz = i.de || (i.txt || []).slice(0, 3).join(' · ');
-  return `<div class="card ${i.u ? 'u' : ''} ${auf ? 'offen' : ''}" data-id="${i.id}"><div class="head">${icon(i)}<div><button class="nm name" aria-expanded="${auf}">${esc(i.n)}</button><div class="small muted">${esc(i.base || i.g)}</div>${preis(i.p)}${teurer(i)}</div>${stern(i)}</div>
+  return `<div class="card ${i.u ? 'u' : ''} ${auf ? 'offen' : ''}" data-id="${i.id}"><div class="head">${icon(i)}<div><button class="nm name" aria-expanded="${auf}">${esc(i.n)}</button><div class="small muted">${esc(i.base || i.g)}</div>${preis(i.p)}${unsicher(i)}${teurer(i)}${merkZeile(i)}</div>${stern(i)}</div>
     ${auf ? details(i) : `<div class="txt ${i.de ? '' : 'spiel'}">${esc(kurz)}</div>${wo(i) ? `<p class="small" style="margin:6px 0"><span class="muted">Fundort:</span> ${esc(wo(i))}</p>` : ''}`}
     <div style="margin:8px 0">${tagsHtml(i)}</div><div class="foot">${pille(besterDrop(i)) || '<span></span>'}${trend(i.h)}</div></div>`;
 }
@@ -426,7 +455,7 @@ const vlNeu = alle => Promise.all([...document.querySelectorAll(alle ? '.vl' : '
 let vlWarte, vlBreite = innerWidth; addEventListener('resize', () => { if (innerWidth === vlBreite) return; vlBreite = innerWidth; clearTimeout(vlWarte); vlWarte = setTimeout(() => vlNeu(true), 150); });
 
 /* ---------- Filtern ---------- */
-const imTab = (i, t) => t === 'alle' || t === 'bosse' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
+const imTab = (i, t) => t === 'alle' || t === 'bosse' || t === 'rechner' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
 function passt(i, ohneTags) {
   if (S.q && !i.tq) return false;
   if (S.min != null && !(i.p >= S.min || i.t?.p >= S.min)) return false;   // auch teure Varianten finden
@@ -453,8 +482,8 @@ function bossTreffer() {
 }
 
 function zeichne(neuerSchritt) {
-  $('#nav').innerHTML = TABS.map(([k, n]) => { const z = k === 'bosse' ? bossTreffer().length : ITEMS.filter(i => imTab(i, k) && passt(i)).length;
-    const breite = (k === 'bosse' ? BOSSE.length : ITEMS.filter(i => imTab(i, k)).length).toLocaleString('de-DE').length; // feste Breite, damit die Leiste beim Filtern nicht umbricht
+  $('#nav').innerHTML = TABS.map(([k, n]) => { const z = k === 'bosse' ? bossTreffer().length : k === 'rechner' ? RBOSSE.length : ITEMS.filter(i => imTab(i, k) && passt(i)).length;
+    const breite = (k === 'bosse' ? BOSSE.length : k === 'rechner' ? RBOSSE.length : ITEMS.filter(i => imTab(i, k)).length).toLocaleString('de-DE').length; // feste Breite, damit die Leiste beim Filtern nicht umbricht
     return `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${esc(n)}<span class="z" style="min-width:${breite}ch">${z.toLocaleString('de-DE')}</span></button>`; }).join('');
   for (const [id, v] of [['#einheit', S.einheit], ['#ansicht', S.ansicht]]) document.querySelectorAll(id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const basis = ITEMS.filter(i => imTab(i, S.tab)), gr = [...new Set(basis.map(i => i.g))].sort();
@@ -464,12 +493,14 @@ function zeichne(neuerSchritt) {
   trenner = S.q ? treffer.findIndex(i => i.tq === 1) : -1;
   zeichneTags(basis); zeichneAktiv();
   // Reiter Bosse: gleiche Filter wie ueberall, darunter erst die Bosse und bei aktivem Filter auch die Items.
+  $('#liste-bereich').classList.toggle('rechnen', S.tab === 'rechner'); $('#rechner').hidden = S.tab !== 'rechner'; zeichneUeber();
+  if (S.tab === 'rechner') { zeichneRechner(); $('#liste').innerHTML = ''; gezeigt = treffer.length; adresse(neuerSchritt); return insBild($('#nav'), '[aria-selected=true]'); }
   const boss = S.tab === 'bosse', bl = boss ? bossTreffer() : [], items = !boss || gefiltert();
   $('#boss-bereich').hidden = !bl.length; $('#boss-bereich').innerHTML = bl.length ? bosseHtml(bl) + (items && treffer.length ? '<h2>Items</h2>' : '') : '';
   $('#anzahl').textContent = [bl.length && `${bl.length} ${bl.length === 1 ? 'Boss' : 'Bosse'}`, items && `${treffer.length.toLocaleString('de-DE')} ${treffer.length === 1 ? 'Item' : 'Items'}`].filter(Boolean).join(' · ');
   $('#reset').disabled = !(S.q || S.gruppe || S.drop || S.min != null || S.max != null || $('#pmin').value || $('#pmax').value || S.tags.size || S.alleTags || S.auf.size || S.sort !== 'pab' || S.einheit !== 'auto' || S.ansicht !== 'tabelle');
   $('#liste').className = S.ansicht === 'karten' ? 'grid' : '';
-  const leer = S.tab === 'fav' && !S.fav.size ? 'Noch keine Favoriten. Klicke bei einem Item auf den Stern.' : 'Keine Items gefunden. Lockere die Filter oder suche etwas anderes.';
+  const leer = S.tab === 'fav' && !S.fav.size ? 'Deine Merkliste ist leer. Klicke bei einem Item auf den Stern, dann siehst du hier, wie sich der Preis seitdem entwickelt, und kannst einen Wunschpreis setzen.' : 'Keine Items gefunden. Lockere die Filter oder suche etwas anderes.';
   adresse(neuerSchritt); insBild($('#nav'), '[aria-selected=true]'); insBild($('#kacheln'), '[aria-pressed=true]');
   if (!items || (!treffer.length && bl.length)) { $('#liste').innerHTML = ''; gezeigt = treffer.length; return; }
   $('#liste').innerHTML = !treffer.length ? `<div class="leer" style="grid-column:1/-1">${leer}</div>` : S.ansicht === 'karten' ? '' : '<div class="row kopf"><span></span><span></span><span>Item</span><span class="wo">Fundort</span><span class="dr">Dropchance</span><span class="r">Preis</span><span class="tr r">7 Tage</span></div>';
@@ -516,9 +547,96 @@ function bosseHtml(liste) {
     const z = b.zugang.map(([n, c]) => [n, c, nachName.get(n)]), summe = z.length && z.every(x => x[2]?.p != null) ? z.reduce((s, x) => s + x[1] * x[2].p, 0) : null;
     const d = b.drops.map(([n, t]) => { const i = nachName.get(n), l = i?.drops?.filter(x => x.q === b.name) || [], e = l.find(x => x.a === 'belegt' || x.a === 'schaetzung') || l[0] || {a:t ? 'info' : 'unbekannt', t:t || 'Chance unbekannt'}; return [n, i, e]; });
     return `<div class="card boss"><h3>${esc(b.name)}</h3><button class="tag" data-mech="${esc(b.mechanik)}">${esc(b.mechanik)}</button> <span class="small muted">${esc(b.ort)}</span>
-      ${z.length ? `<div class="kosten">Zugang: ${z.map(([n, c]) => `${c > 1 ? c + '× ' : ''}${esc(n)}`).join(' + ')}<br><span class="muted">Zugangskosten:</span> ${preis(summe)}</div>` : '<div style="height:10px"></div>'}
+      ${z.length ? `<div class="kosten">Zugang: ${z.map(([n, c]) => `${c > 1 ? c + '× ' : ''}${esc(n)}`).join(' + ')}<br><span class="muted">Zugangskosten:</span> ${preis(summe)}${rechnerZeile(b)}</div>` : `<div style="height:10px"></div>`}
       ${b.hinweis ? `<p class="small" style="margin:0 0 10px">${esc(b.hinweis)}</p>` : ''}
       ${d.map(([n, i, e]) => i ? `<button class="drop ${i.u ? 'u' : ''}" data-zeige="${i.id}">${icon(i, 's')}<span class="dn">${esc(n)}</span>${pille(e)}<span style="text-align:right">${preis(i.p)}</span></button>` : `<div class="drop"><span class="icon s">?</span><span>${esc(n)}</span>${pille(e)}<span style="text-align:right">${preis(null)}</span></div>`).join('')}</div>`; }).join('')}</div>`;
+}
+
+/* ---------- Boss-Rechner ---------- */
+// b.r kommt aus tools/texte/raten.py: e = Chance je Item in Prozent, p = Items im Pool, z = abweichende Kosten, f = zu unsichere Drops, v = braucht Vorarbeit.
+const RBOSSE = BOSSE.filter(b => b.r && !b.r.v), GLUECK = 5;
+// Der Preis von poe.ninja ist das guenstigste Angebot. Bei diesen Items haengt der Wert vor allem am Wurf.
+const WURF = {'Prism of Belief':'Mit einem gefragten Skill weit mehr wert, Farm of Exile rechnet mit rund 13 Divine.', "Pale Sovereign's Demand":'Preis für unidentifizierte Stücke. Identifiziert mit guter Affinity bieten Farmer sie laut Timesaver für 75 bis 115 Divine an.', 'Morior Invictus':'Gute Würfe sind deutlich mehr wert.', 'Megalomaniac':'Mit gefragten Notables mehr wert.', 'Undying Hate':'Der Wert hängt an Name und Zahl auf dem Jewel.'};
+const eigenPreis = n => S.eigen[n] ?? nachName.get(n)?.p ?? null;
+function rechne(b) {
+  const kosten = (b.r.z || b.zugang).map(([n, c]) => ({n, c, i:nachName.get(n), p:eigenPreis(n)}));
+  const drops = Object.entries(b.r.e).map(([n, q]) => { const p = eigenPreis(n); return {n, q, i:nachName.get(n), p, w:q / 100 * (p ?? 0)}; }).sort((a, b) => b.w - a.w || b.q - a.q);
+  const k = kosten.some(x => x.p == null) ? null : kosten.reduce((s, x) => s + x.c * x.p, 0), e = drops.reduce((s, x) => s + x.w, 0), sicher = drops.reduce((s, x) => s + (x.q >= GLUECK ? x.w : 0), 0);
+  const offen = [...drops.filter(x => x.p == null).map(x => [x.n, 'Kein Preis bekannt.']), ...b.drops.filter(([n]) => !(n in b.r.e) && nachName.get(n)?.p >= .3).map(([n]) => [n, b.r.f?.[n] || 'Chance unbekannt.'])];
+  return {b, kosten, drops, k, e, g:k == null ? null : e - k, og:k == null ? null : sicher - k, offen};
+}
+// Im Rechner stehen Betraege zum Vergleichen untereinander, deshalb bei "Auto" alles in Divine.
+const geld = p => p == null ? preis(null) : S.einheit !== 'auto' ? preis(p) : `<span class="p">${p > 0 && p < .005 ? 'unter 0,01' : p >= 100 ? zahl(p) : p.toLocaleString('de-DE', {minimumFractionDigits:p < 10 ? 2 : 1, maximumFractionDigits:p < 10 ? 2 : 1})} ${cur('div')}</span>`;
+const betrag = (p, vz) => p == null ? preis(null) : `<span class="${vz ? p > 0 ? 'plus' : 'minus' : ''}">${vz ? p > 0 ? '+' : '−' : ''}${geld(Math.abs(p))}</span>`;
+const urteil = x => x.g == null ? '' : x.g <= 0 ? '<span class="pill schlecht">Im Schnitt Verlust</span>' : x.og > 0 ? '<span class="pill gut">Lohnt sich auch ohne Glück</span>' : '<span class="pill glueck">Lohnt sich nur mit Glück</span>';
+const prozent = q => (q < 1 ? '&lt; 1' : q.toLocaleString('de-DE', {maximumFractionDigits:q < 10 ? 1 : 0})) + ' %';
+const rechnerZeile = b => { if (!b.r || b.r.v) return ''; const x = rechne(b); return `<br><span class="muted">Beute im Schnitt:</span> ${betrag(x.e)} <span class="muted">Gewinn:</span> ${betrag(x.g, true)} <button class="tag" data-rechner="${b.id}">Zum Boss-Rechner</button>`; };
+function rechnerDetail(x) {
+  const {b} = x, feld = (n, p) => `<input type="text" inputmode="decimal" class="eigen ${S.eigen[n] != null ? 'gesetzt' : ''}" data-eigen="${esc(n)}" value="${S.eigen[n] != null ? String(S.eigen[n]).replace('.', ',') : ''}" placeholder="${p == null ? '?' : genau(p)}" aria-label="Eigener Preis für ${esc(n)} in Divine">`;
+  const z = (n, i, chance, p, w) => `<div class="rdz ${i?.u ? 'u' : ''}">${i ? icon(i, 's') : '<span class="icon s">?</span>'}<button class="nm" ${i ? `data-zeige="${i.id}"` : ''}>${esc(n)}</button><span class="r">${chance}</span>${feld(n, nachName.get(n)?.p)}<span class="r">${w == null ? '' : geld(w)}</span></div>`;
+  const wert = x.drops.filter(d => d.w >= Math.max(.005, x.e * .005) || d.p == null || S.eigen[d.n] != null), rest = x.drops.length - wert.length, wurf = x.drops.filter(d => WURF[d.n]);
+  return `<div class="rd"><div><div class="rdz kopf"><span></span><span>Drop</span><span class="r">Chance</span><span class="r">Preis in Divine</span><span class="r">bringt im Schnitt</span></div>
+    ${wert.map(d => z(d.n, d.i, prozent(d.q), d.p, d.w)).join('')}${rest ? `<p class="small muted" style="margin-top:6px">Dazu ${rest} ${rest === 1 ? 'Drop' : 'Drops'} fast ohne Wert.</p>` : ''}
+    <div class="rdz kopf" style="margin-top:10px"><span></span><span>Zugang</span><span class="r">Anzahl</span><span class="r">Preis in Divine</span><span class="r">kostet</span></div>${x.kosten.map(c => z(c.n, c.i, c.c + '×', c.p, c.p == null ? null : c.c * c.p)).join('')}</div>
+    <div>${x.offen.length ? `<h4>Nicht mitgerechnet</h4><ul class="small">${x.offen.map(([n, t]) => `<li>${esc(n)}${nachName.get(n)?.p ? ` (${preis(nachName.get(n).p)})` : ''}: ${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${wurf.length ? `<h4>Wert hängt am Wurf</h4><ul class="small">${wurf.map(d => `<li>${esc(d.n)}: ${esc(WURF[d.n])}</li>`).join('')}</ul>` : ''}
+    <h4>Eigene Preise</h4><p class="small">Trage bei einem Item deinen Preis ein, dann rechnet die Zeile damit. Das gilt nur hier und nur in deinem Browser.</p>
+    <h4>Woher die Chancen kommen</h4><p class="small">${esc(b.r.s)}.${b.r.q.length ? ' Quellen: ' + b.r.q.map(link).join(' · ') : ''}</p>${b.hinweis ? `<h4>Zum Kampf</h4><p class="small">${esc(b.hinweis)}</p>` : ''}</div></div>`;
+}
+function zeichneRechner() {
+  const n = S.kills, l = RBOSSE.map(rechne).sort((a, b) => (b.g ?? -1e9) - (a.g ?? -1e9)), m = p => p == null ? null : p * n;
+  // Bosse ohne kaufbaren Zugang: nur das, was sicher droppt.
+  const sicher = BOSSE.filter(b => !RBOSSE.includes(b)).map(b => ({b, d:b.drops.map(([n, t]) => nachName.get(n)).filter(i => i?.drops?.some(d => d.q === b.name && d.a === 'belegt'))})).filter(x => x.d.length && x.d.some(i => i.p)).map(x => ({...x, w:x.d.reduce((s, i) => s + (i.p || 0), 0)})).sort((a, b) => b.w - a.w);
+  $('#rechner').innerHTML = `<div class="rkopf"><div><h2>Welcher Boss lohnt sich?</h2><p class="small muted">Zugang gegen durchschnittliche Beute zu aktuellen Preisen. Die Chancen sind Schätzungen der Community, viele noch von vor 1.0. Einzelne Kills weichen stark vom Schnitt ab. Zeit und Gold sind nicht eingerechnet.</p></div>
+    <div><span class="small muted">Rechnen für</span> <span class="seg" role="group" aria-label="Zahl der Kills">${[1, 10, 50].map(k => `<button data-kills="${k}" aria-pressed="${k === n}">${k} ${k === 1 ? 'Kill' : 'Kills'}</button>`).join('')}</span></div></div>
+    <div class="rz kopf"><span>Boss</span><span class="r">Zugang</span><span class="r">Beute im Schnitt</span><span class="r">Gewinn im Schnitt</span><span class="r" title="Ohne alle Drops mit weniger als ${GLUECK} % Chance">Ohne Glückstreffer</span><span></span></div>
+    ${l.map(x => { const auf = S.rauf.has(x.b.id); return `<div class="rz klick ${auf ? 'auf' : ''}" data-rboss="${x.b.id}"><span><button class="nm" aria-expanded="${auf}">${esc(x.b.name)}</button> <span class="small muted">${esc(x.b.mechanik)}</span></span><span class="r"><i>Zugang</i>${betrag(m(x.k))}</span><span class="r"><i>Beute</i>${x.offen.length ? '<span class="small muted">mind.</span> ' : ''}${betrag(m(x.e))}</span><span class="r"><i>Gewinn</i>${betrag(m(x.g), true)}</span><span class="r og">${betrag(m(x.og), true)}</span><span>${urteil(x)}</span></div>${auf ? rechnerDetail(x) : ''}`; }).join('')}
+    <p class="small muted">„Ohne Glückstreffer“ lässt alle Drops mit weniger als ${GLUECK} % Chance weg. So sieht der Gewinn aus, solange der seltene Drop ausbleibt. Zarokh fehlt, weil es für die Djinn Barya keinen Preis gibt.${Object.keys(S.eigen).length ? ` <button class="btn klein" style="margin:0 0 0 8px" data-eigenweg="1">Eigene Preise löschen (${Object.keys(S.eigen).length})</button>` : ''}</p>
+    ${sicher.length ? `<h2>Sichere Drops von Bossen in Maps</h2><p class="small muted" style="margin-top:0">Diese Bosse findest du in Maps und auf dem Atlas. Der Drop ist sicher, das Auftauchen des Bosses nicht immer. Beim Aufwand sind sie nicht mit den Bossen oben vergleichbar.</p><div class="bossgrid">${sicher.map(x => `<div class="card boss"><h3>${esc(x.b.name)}</h3><span class="small muted">${esc(x.b.ort)}${x.b.zugang?.length ? `. Zugang: ${x.b.zugang.map(([n, c]) => `${c}× ${esc(n)}${nachName.get(n)?.p != null ? ` (${preis(nachName.get(n).p)})` : ''}`).join(', ')}` : ''}</span>${x.d.map(i => `<button class="drop ${i.u ? 'u' : ''}" data-zeige="${i.id}">${icon(i, 's')}<span class="dn">${esc(i.n)}</span><span></span><span style="text-align:right">${preis(i.p)}</span></button>`).join('')}</div>`).join('')}</div>` : ''}`;
+}
+
+/* ---------- Merkliste ---------- */
+// S.merk: je gemerktem Item der Preis und Tag beim Merken (p, t) und der Wunschpreis (z) mit Richtung (r: u = darunter, o = darueber).
+function merkAbgleich() {
+  for (const id of Object.keys(S.merk)) if (!S.fav.has(id)) delete S.merk[id];
+  for (const id of S.fav) { const i = nachId.get(id); if (i?.p != null && !S.merk[id]) S.merk[id] = {p:i.p, t:P.updated}; }
+  merke('merk', S.merk);
+}
+const erreicht = i => { const m = S.merk[i.id]; return m?.z != null && i.p != null && (m.r === 'o' ? i.p >= m.z : i.p <= m.z); };
+const seitMerken = i => { const m = S.merk[i.id]; return m?.p && i.p != null ? (i.p / m.p - 1) * 100 : null; };
+function merkZeile(i) {
+  if (S.tab !== 'fav') return ''; const m = S.merk[i.id], d = seitMerken(i);
+  return `<div class="merk" data-merk="${i.id}">${d == null ? '' : `<span><span class="muted">Gemerkt ${datum(m.t, {day:'numeric', month:'numeric'})} bei</span> ${preis(m.p)} ${proz(d)}</span>`}<label>Wunschpreis <input type="text" inputmode="decimal" class="eigen" data-wunsch="${i.id}" value="${m?.z != null ? String(m.z).replace('.', ',') : ''}" placeholder="in Divine"></label>${m?.z == null ? '' : erreicht(i) ? '<span class="pill gut">Erreicht</span>' : `<span class="muted">wartet auf ${m.r === 'o' ? 'mindestens' : 'höchstens'} ${genau(m.z)} ${cur('div')}</span>`}</div>`;
+}
+const liesZahl = t => { const v = parseFloat(t.replace(/\s/g, '').replace(',', '.')); return v > 0 && isFinite(v) ? v : null; };
+document.addEventListener('change', e => {
+  const d = e.target.dataset || {};
+  if (d.eigen) { const v = liesZahl(e.target.value); if (v == null) delete S.eigen[d.eigen]; else S.eigen[d.eigen] = v; merke('eigen', S.eigen);
+    // Erst neu zeichnen, wenn der Fokus gewechselt hat, und ihn dann wiederherstellen.
+    setTimeout(() => { const f = document.activeElement?.dataset?.eigen; zeichneRechner(); if (f) [...document.querySelectorAll('[data-eigen]')].find(x => x.dataset.eigen === f)?.focus({preventScroll:true}); }); }
+  if (d.wunsch) { const v = liesZahl(e.target.value), i = nachId.get(d.wunsch), m = S.merk[d.wunsch] ??= {}; if (v == null) { delete m.z; delete m.r; } else { m.z = v; m.r = i.p != null && v > i.p ? 'o' : 'u'; } merke('merk', S.merk);
+    const alt = e.target.closest('.merk'), t = document.createElement('template'); t.innerHTML = merkZeile(i); setTimeout(() => alt.replaceWith(t.content.firstChild)); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('.eigen')) e.target.blur(); });
+
+/* ---------- Ueberblick auf der Startseite ---------- */
+let VL = null;   // Preisverlauf, sobald geladen
+// Aenderung in Divine gegenueber dem Tagesstand von vor n Tagen. Nur Items mit genug Handel, sonst stehen Ausreisser oben.
+function bewegung(n) {
+  const ziel = tagMs(P.updated) - n * TAG, k = Math.round((ziel - tagMs(VL.start)) / TAG); if (k < 0) return [];
+  return ITEMS.filter(i => i.h && i.h.p >= .3 && i.n !== 'Divine Orb' && !i.h.k && (handel(i.h) ? i.h.v >= 50 && i.h.v / i.h.p >= 10 : i.h.v >= 30)).map(i => { const p = VL.p[vkey(i.h)]?.[k]; return p >= .3 ? {i, d:(i.h.p / p - 1) * 100} : null; }).filter(Boolean);
+}
+const ubItem = (i, rechts) => `<button class="ubz" data-zeige="${i.id}">${i.ic || i.img ? `<img loading="lazy" src="${esc(i.ic ? bild(i.ic) : i.img)}" alt="">` : '<span></span>'}<span class="ubn">${esc(i.n)}</span><span>${rechts}</span></button>`;
+function zeichneUeber() {
+  const el = $('#ueber'); el.hidden = S.tab !== 'alle' || gefiltert() || !P.lines.length; if (el.hidden) return;
+  const kopf = `<div class="ueberkopf"><button class="auf" data-ueber="1" aria-expanded="${S.ueber}">${S.ueber ? '▾' : '▸'} Überblick</button>${S.ueber ? `<span class="seg" role="group" aria-label="Zeitraum">${[[1, 'Seit gestern'], [7, '7 Tage']].map(([n, t]) => `<button data-spanne="${n}" aria-pressed="${n === S.spanne}">${t}</button>`).join('')}</span>` : ''}</div>`;
+  if (!S.ueber) { el.innerHTML = kopf; return; }
+  const b = VL ? bewegung(S.spanne) : [], leer = `<p class="small muted">${VL === null ? 'Wird geladen …' : 'Gerade keine Daten.'}</p>`, zeilen = l => l.map(x => ubItem(x.i, `${proz(x.d)}<small>${preis(x.i.p)}</small>`)).join('') || leer;
+  const boss = RBOSSE.map(rechne).filter(x => x.g > 0).sort((a, b) => b.g - a.g).slice(0, 4);
+  const merk = [...S.fav].map(id => nachId.get(id)).filter(Boolean).map(i => ({i, d:seitMerken(i), z:erreicht(i)})).sort((a, b) => b.z - a.z || Math.abs(b.d ?? 0) - Math.abs(a.d ?? 0)).slice(0, 4);
+  el.innerHTML = kopf + `<div class="uebergrid"><div class="ub"><h3>Gestiegen</h3>${zeilen(b.filter(x => x.d >= 1).sort((x, y) => y.d - x.d).slice(0, 4))}</div><div class="ub"><h3>Gefallen</h3>${zeilen(b.filter(x => x.d <= -1).sort((x, y) => x.d - y.d).slice(0, 4))}</div>
+    <div class="ub"><h3>Bosse mit Gewinn pro Kill</h3>${boss.map(x => `<button class="ubz" data-rechner="${x.b.id}">${x.kosten[0]?.i?.ic ? `<img src="${esc(bild(x.kosten[0].i.ic))}" alt="">` : '<span></span>'}<span class="ubn">${esc(x.b.name)}</span><span>${betrag(x.g, true)}<small class="muted">${x.og > 0 ? 'auch ohne Glück' : 'nur mit Glück'}</small></span></button>`).join('') || '<p class="small muted">Gerade macht kein Boss im Schnitt Gewinn.</p>'}</div>
+    <div class="ub"><h3>Deine Merkliste</h3>${merk.map(x => ubItem(x.i, `${x.z ? '<span class="pill gut">Wunschpreis</span>' : x.d == null ? '' : proz(x.d)}<small>${preis(x.i.p)}</small>`)).join('') || '<p class="small muted">Klicke bei einem Item auf den Stern ★. Hier siehst du dann, wie sich sein Preis entwickelt.</p>'}</div></div>`;
 }
 
 /* ---------- Adresse ---------- */
@@ -553,13 +671,19 @@ document.addEventListener('click', e => {
   if (a?.getAttribute('href').startsWith('#') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); try { history.pushState(null, '', a.getAttribute('href')); } catch { return; } ausAdresse(); zeichne(); return scrollTo(0, 0); }
   if (a) return;
   if (d.tab) { S.vorher = null; setzeTab(d.tab); return zeichne(true); }
-  if (d.stern) { S.fav.has(d.stern) ? S.fav.delete(d.stern) : S.fav.add(d.stern); merke('fav', [...S.fav]); if (S.tab === 'fav') return zeichne();
+  if (d.stern) { S.fav.has(d.stern) ? S.fav.delete(d.stern) : S.fav.add(d.stern); merke('fav', [...S.fav]); merkAbgleich(); zeichneUeber(); if (S.tab === 'fav') return zeichne();
     b.setAttribute('aria-pressed', S.fav.has(d.stern)); $('#nav [data-tab=fav] .z').textContent = ITEMS.filter(i => S.fav.has(i.id) && passt(i)).length; return; }
   if (d.mehr) { S.alleTags = !S.alleTags; return zeichne(); }
   if (d.kachel) { const an = S.tags.has(d.kachel); for (const t of [...S.tags]) if (MECH.includes(t) || (d.allein && !an)) S.tags.delete(t); if (!an) S.tags.add(d.kachel); return zeichne(true); }
   if (d.tag) { S.tags.has(d.tag) ? S.tags.delete(d.tag) : S.tags.add(d.tag); return zeichne(); }
   if (d.mech) { leeren(); S.tags.add(d.mech); zeichne(true); return scrollTo(0, 0); }
-  if (d.zeige) { leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = 'bosse'; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value; suche(); zeichne(true); return scrollTo(0, 0); }
+  if (d.zeige) { const von = S.tab; leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = von === 'alle' ? null : von; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value; suche(); zeichne(true); return scrollTo(0, 0); }
+  if (d.rechner) { leeren(); S.rauf.clear(); S.rauf.add(d.rechner); S.vorher = null; setzeTab('rechner'); zeichne(true); return $(`#rechner [data-rboss="${d.rechner}"]`)?.scrollIntoView({block:'center'}); }
+  if (d.kills) { S.kills = +d.kills; merke('kills', S.kills); zeichneRechner(); return $(`#rechner [data-kills="${d.kills}"]`).focus({preventScroll:true}); }
+  if (d.eigenweg) { S.eigen = {}; merke('eigen', S.eigen); return zeichneRechner(); }
+  if (d.ueber) { S.ueber = !S.ueber; merke('ueber', S.ueber); zeichneUeber(); return $('#ueber [data-ueber]').focus({preventScroll:true}); }
+  if (d.spanne) { S.spanne = +d.spanne; merke('spanne', S.spanne); zeichneUeber(); return $(`#ueber [data-spanne="${d.spanne}"]`)?.focus({preventScroll:true}); }
+  const rb = e.target.closest('[data-rboss]'); if (rb && !e.target.closest('input') && !getSelection().toString()) { const id = rb.dataset.rboss; S.rauf.has(id) ? S.rauf.delete(id) : S.rauf.add(id); zeichneRechner(); return b && $(`#rechner [data-rboss="${id}"] .nm`).focus({preventScroll:true}); }
   if (d.weg) { if (d.weg === 'gruppe' || d.weg === 'drop') S[d.weg] = ''; else { S[d.weg] = null; $('#p' + d.weg).value = ''; } if (d.weg === 'drop') $('#drop').value = ''; return zeichne(); }
   if (d.link) { const i = nachId.get(d.link), url = location.href.split('#')[0] + '#' + new URLSearchParams({suche:i.n, offen:i.id});
     return void (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => { b.textContent = 'Link kopiert'; }, () => { prompt('Link zum Kopieren:', url); }); }
@@ -571,6 +695,7 @@ document.addEventListener('click', e => {
   const seg = b?.parentElement.id;
   if (seg === 'einheit' || seg === 'ansicht') { S[seg] = d.v; merke(seg, d.v); return zeichne(); }
   // Zeile oder Karte auf- und zuklappen
+  if (e.target.closest('input, label, .merk')) return;
   const kopf = e.target.closest('.row.item') || (b?.classList.contains('nm') && b);
   const el = kopf && kopf.closest('[data-id]'); if (!el || getSelection().toString()) return;
   const id = el.dataset.id; S.auf.has(id) ? S.auf.delete(id) : S.auf.add(id); if (S.auf.size) $('#reset').disabled = false; adresse();
@@ -609,7 +734,9 @@ const std = P.updated ? (Date.now() - new Date(P.updated)) / 36e5 : null;
 $('#stand').innerHTML = std == null ? `<span class="warn">Keine Preise geladen. ${location.protocol === 'file:' ? 'Starte die Seite über Start.bat.' : 'Lade die Seite in ein paar Minuten neu.'}</span>`
   : `<span class="liga">${esc(P.league)} · </span>Preise vom ${new Date(P.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}${P.rates ? ` · 1 ${cur('div')} = ${zahl(P.rates.chaos)} ${cur('chaos')} = ${zahl(P.rates.exalted)} ${cur('ex')}` : ''}${std > 24 ? ' · <span class="warn">älter als ein Tag' + (location.protocol !== 'file:' ? '' : ', Start.bat holt neue') + '</span>' : ''}`;
 if (innerWidth > 900 && lies('filterauf', false)) filterAuf(true);
-ausAdresse(); zeichne();
+merkAbgleich(); ausAdresse(); zeichne();
+// Erst die Seite zeigen, dann den Verlauf fuer den Ueberblick nachladen.
+vlDaten().then(v => { VL = v || false; zeichneUeber(); });
 </script>
 </body>
 </html>
