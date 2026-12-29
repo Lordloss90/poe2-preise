@@ -129,6 +129,12 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 .rd { background:var(--panel); border-bottom:1px solid var(--line); padding:4px 14px 14px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:8px 28px; } .rd h4 { margin:10px 0 4px; font-size:13px; color:var(--muted); font-weight:500; } .rd p { margin:0 0 8px; } .rd ul { margin:0 0 8px; padding-left:18px; }
 .rdz { display:grid; grid-template-columns:34px minmax(0,1fr) 74px 104px 92px; gap:9px; align-items:center; border-top:1px solid #22252c; padding:3px 0; font-size:14px; } .rdz.kopf { border:0; color:var(--muted); font-size:12px; } .rdz .r { text-align:right; } .rdz .icon.s { width:34px; height:34px; } .rdz .icon.s img { max-width:30px; max-height:30px; }
 .rdz .nm { min-width:0; } .rdz .nm:hover { color:var(--gold); } .eigen { width:100%; text-align:right; padding:3px 8px !important; font-variant-numeric:tabular-nums; } .eigen.gesetzt { border-color:var(--gold); color:var(--gold); }
+/* Chancing */
+.rz.cz { grid-template-columns:minmax(230px,1.7fr) repeat(3,minmax(96px,1fr)) 176px 176px; } .cb { display:flex; gap:10px; align-items:center; min-width:0; line-height:1.3; } .cz small { display:block; font-size:12px; line-height:1.2; }
+.cdz { display:grid; grid-template-columns:34px minmax(0,1fr) 92px 84px 176px; gap:9px; align-items:center; border-top:1px solid #22252c; padding:3px 0; font-size:14px; } .cdz .icon.s { width:34px; height:34px; } .cdz .icon.s img { max-width:30px; max-height:30px; } .cdz .nm:hover { text-decoration:underline; }
+.cvz { display:grid; grid-template-columns:80px 110px 1fr; gap:9px; border-top:1px solid #22252c; padding:4px 0; font-size:14px; max-width:520px; } .cdz.kopf, .cvz.kopf { border:0; color:var(--muted); font-size:12px; } .cdz .r, .cvz .r { text-align:right; }
+.cbl { display:flex; gap:8px; align-items:center; margin:0 0 6px; } .cbl .eigen { width:96px; } .cinfo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; margin-top:16px; } .cinfo h2 { margin:4px 0 6px; font-size:16px; } .cinfo ul { margin:0 0 14px; padding-left:18px; } .cinfo li { margin-bottom:4px; } #chance .rz { scroll-margin:80px 0 260px; }
+.drop.cnein { grid-template-columns:42px minmax(0,1fr) auto; } .cnein .dn { color:#d6884f; font-weight:650; }
 /* Merkliste */
 .merk { display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; margin-top:3px; font-size:13px; cursor:default; } .row > .merk { grid-column:3/-1; margin-top:-8px; } .merk .eigen { width:84px; } .merk label { display:inline-flex; gap:6px; align-items:center; color:var(--muted); }
 @media (max-width:900px) {
@@ -147,6 +153,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   .detail { padding-left:14px; } .liste dl > div { grid-template-columns:1fr; } .dgrid, .bossgrid, .grid { grid-template-columns:minmax(0,1fr); }
   .uebergrid { display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; margin:6px -14px 0; padding:0 14px; } .uebergrid::-webkit-scrollbar { display:none; } .ub { flex:0 0 84%; scroll-snap-align:center; } .ubz { min-height:44px; } .ueberkopf .auf { min-height:40px; } .ueberkopf .seg button { padding:8px 12px; }
   .rz { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 10px; padding:10px 4px; } .rz.kopf { display:none; } .rz > :first-child { grid-column:1/-1; } .rz .r { text-align:left; } .rz i { display:block; font-style:normal; color:var(--muted); font-size:12px; font-weight:400; } .rz .og { display:none; } .rz > :last-child { grid-column:1/-1; }
+  .rz.cz { grid-template-columns:repeat(2,minmax(0,1fr)); } .cinfo { grid-template-columns:minmax(0,1fr); } .cdz { grid-template-columns:34px minmax(0,1fr) auto; gap:2px 9px; padding:6px 0; } .cdz.kopf { display:none; } .cdz .icon { grid-row:1/3; } .cdz > :nth-child(4) { grid-column:2; grid-row:2; text-align:left; font-size:13px; color:var(--muted); } .cdz > :nth-child(4)::before { content:attr(data-v); } .cdz > :nth-child(5) { grid-column:3; grid-row:2; }
   .rd { grid-template-columns:minmax(0,1fr); padding:4px 8px 14px; } .rdz { grid-template-columns:34px minmax(0,1fr) 54px 78px; gap:8px; } .rdz > :last-child { display:none; } .eigen { min-height:38px; padding:3px 6px !important; } .rkopf .seg button { padding:10px 14px; }
   .drop { grid-template-columns:42px minmax(0,1fr) auto auto; } .drop .pill { white-space:normal; max-width:120px; border-radius:10px; }
 }
@@ -180,6 +187,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
     <section class="ueber" id="ueber" aria-label="Überblick" hidden></section>
     <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Merkliste bleibt.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
     <div id="rechner" hidden></div>
+    <div id="chance" hidden></div>
     <div id="boss-bereich" hidden></div>
     <div id="liste"></div><div id="ende"></div>
   </div>
@@ -192,7 +200,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = window.PRICES || {lines:[], rates:null}, ITEMS = window.ITEMS || [], BOSSE = (window.BOSSE || {bosse:[]}).bosse;
-const TABS = [['alle','Alle'],['craft','Crafting & Currency'],['uniques','Uniques'],['gems','Support Gems'],['keys','Tablets & Keys'],['bosse','Bosse & Mechaniken'],['rechner','Boss-Rechner'],['fav','★ Merkliste']];
+const TABS = [['alle','Alle'],['craft','Crafting & Currency'],['uniques','Uniques'],['gems','Support Gems'],['keys','Tablets & Keys'],['bosse','Bosse & Mechaniken'],['rechner','Boss-Rechner'],['chance','Chancing'],['fav','★ Merkliste']];
 const STUFEN = ['Garantiert','Very Common','Common','Uncommon','Rare','Very Rare','Extremely Rare'];
 const MECH = ['Abyss','Breach','Ritual','Delirium','Expedition','Trial of the Sekhemas','Trial of Chaos',"Atziri's Temple",'Conquerors','Anomaly Map','Corrupted Nexus','Pinnacle'];
 // Item, dessen Icon auf der Mechanik-Kachel steht
@@ -282,7 +290,7 @@ const nachId = new Map(ITEMS.map(i => [i.id, i])), ALLETAGS = new Set(ITEMS.flat
 for (const b of BOSSE) { b.sh = ` ${norm(`${b.name} ${b.mechanik} ${b.ort}`)} `; b.st = ' '; }
 
 /* ---------- Zustand ---------- */
-const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7), kills:lies('kills',1), eigen:lies('eigen',{}), merk:lies('merk',{}), rauf:new Set(), ueber:lies('ueber',true), spanne:lies('spanne',1) };
+const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7), kills:lies('kills',1), eigen:lies('eigen',{}), merk:lies('merk',{}), rauf:new Set(), basis:lies('basis',{}), chAlle:false, cauf:new Set(), ueber:lies('ueber',true), spanne:lies('spanne',1) };
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'craft';
 
 /* ---------- Darstellung ---------- */
@@ -362,6 +370,7 @@ function details(i) {
   if (i.hinweis?.length) a.push(`<h4>Gut zu wissen</h4><ul>${i.hinweis.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`);
   if (!i.de && !i.txt?.length) a.push('<h4>Funktion</h4><p class="muted">Noch nicht beschrieben.</p>');
   b.push(`<h4>Fundort</h4><p>${wo(i) ? esc(wo(i)) : '<span class="muted">Noch nicht recherchiert.</span>'}</p>`);
+  if (chBase.has(i.n)) b.push(`<p style="margin-top:5px">Auch mit einem Orb of Chance auf eine weiße Base möglich (${esc(chBase.get(i.n))}). <button class="tag" data-chance="${esc(chBase.get(i.n))}">Zum Chancing</button></p>`);
   if (i.drops) b.push(`<h4>Dropchance</h4>${i.drops.map(d => `<p style="margin-bottom:5px">${pille(d)} ${esc(d.q)}${d.i ? `<br><span class="small">${esc(d.i)}</span>` : ''}${d.s ? `<br><span class="small muted">Quelle: ${link(d.s)}</span>` : ''}</p>`).join('')}`);
   if (i.req) b.push(`<h4>Voraussetzung</h4><p>${esc(i.req)}</p>`);
   if (i.h) {
@@ -455,7 +464,7 @@ const vlNeu = alle => Promise.all([...document.querySelectorAll(alle ? '.vl' : '
 let vlWarte, vlBreite = innerWidth; addEventListener('resize', () => { if (innerWidth === vlBreite) return; vlBreite = innerWidth; clearTimeout(vlWarte); vlWarte = setTimeout(() => vlNeu(true), 150); });
 
 /* ---------- Filtern ---------- */
-const imTab = (i, t) => t === 'alle' || t === 'bosse' || t === 'rechner' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
+const imTab = (i, t) => t === 'alle' || t === 'bosse' || t === 'rechner' || t === 'chance' || (t === 'fav' ? S.fav.has(i.id) : i.tabs.includes(t));
 function passt(i, ohneTags) {
   if (S.q && !i.tq) return false;
   if (S.min != null && !(i.p >= S.min || i.t?.p >= S.min)) return false;   // auch teure Varianten finden
@@ -482,8 +491,8 @@ function bossTreffer() {
 }
 
 function zeichne(neuerSchritt) {
-  $('#nav').innerHTML = TABS.map(([k, n]) => { const z = k === 'bosse' ? bossTreffer().length : k === 'rechner' ? RBOSSE.length : ITEMS.filter(i => imTab(i, k) && passt(i)).length;
-    const breite = (k === 'bosse' ? BOSSE.length : k === 'rechner' ? RBOSSE.length : ITEMS.filter(i => imTab(i, k)).length).toLocaleString('de-DE').length; // feste Breite, damit die Leiste beim Filtern nicht umbricht
+  $('#nav').innerHTML = TABS.map(([k, n]) => { const z = k === 'bosse' ? bossTreffer().length : k === 'rechner' ? RBOSSE.length : k === 'chance' ? Object.keys(CH.b).length : ITEMS.filter(i => imTab(i, k) && passt(i)).length;
+    const breite = (k === 'bosse' ? BOSSE.length : k === 'rechner' ? RBOSSE.length : k === 'chance' ? Object.keys(CH.b).length : ITEMS.filter(i => imTab(i, k)).length).toLocaleString('de-DE').length; // feste Breite, damit die Leiste beim Filtern nicht umbricht
     return `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${esc(n)}<span class="z" style="min-width:${breite}ch">${z.toLocaleString('de-DE')}</span></button>`; }).join('');
   for (const [id, v] of [['#einheit', S.einheit], ['#ansicht', S.ansicht]]) document.querySelectorAll(id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const basis = ITEMS.filter(i => imTab(i, S.tab)), gr = [...new Set(basis.map(i => i.g))].sort();
@@ -493,8 +502,8 @@ function zeichne(neuerSchritt) {
   trenner = S.q ? treffer.findIndex(i => i.tq === 1) : -1;
   zeichneTags(basis); zeichneAktiv();
   // Reiter Bosse: gleiche Filter wie ueberall, darunter erst die Bosse und bei aktivem Filter auch die Items.
-  $('#liste-bereich').classList.toggle('rechnen', S.tab === 'rechner'); $('#rechner').hidden = S.tab !== 'rechner'; zeichneUeber();
-  if (S.tab === 'rechner') { zeichneRechner(); $('#liste').innerHTML = ''; gezeigt = treffer.length; adresse(neuerSchritt); return insBild($('#nav'), '[aria-selected=true]'); }
+  $('#liste-bereich').classList.toggle('rechnen', S.tab === 'rechner' || S.tab === 'chance'); $('#rechner').hidden = S.tab !== 'rechner'; $('#chance').hidden = S.tab !== 'chance'; zeichneUeber();
+  if (S.tab === 'rechner' || S.tab === 'chance') { S.tab === 'chance' ? zeichneChance() : zeichneRechner(); $('#liste').innerHTML = ''; gezeigt = treffer.length; adresse(neuerSchritt); return insBild($('#nav'), '[aria-selected=true]'); }
   const boss = S.tab === 'bosse', bl = boss ? bossTreffer() : [], items = !boss || gefiltert();
   $('#boss-bereich').hidden = !bl.length; $('#boss-bereich').innerHTML = bl.length ? bosseHtml(bl) + (items && treffer.length ? '<h2>Items</h2>' : '') : '';
   $('#anzahl').textContent = [bl.length && `${bl.length} ${bl.length === 1 ? 'Boss' : 'Bosse'}`, items && `${treffer.length.toLocaleString('de-DE')} ${treffer.length === 1 ? 'Item' : 'Items'}`].filter(Boolean).join(' · ');
@@ -601,6 +610,66 @@ function zeichneRechner() {
     ${sicher.length ? `<h2>Sichere Drops von Bossen in Maps</h2><p class="small muted" style="margin-top:0">Diese Bosse findest du in Maps und auf dem Atlas. Der Drop ist sicher, das Auftauchen des Bosses nicht immer. Beim Aufwand sind sie nicht mit den Bossen oben vergleichbar.</p><div class="bossgrid">${sicher.map(x => `<div class="card boss"><h3>${esc(x.b.name)}</h3><span class="small muted">${esc(x.b.ort)}${x.b.zugang?.length ? `. Zugang: ${x.b.zugang.map(([n, c]) => `${c}× ${esc(n)}${nachName.get(n)?.p != null ? ` (${preis(nachName.get(n).p)})` : ''}`).join(', ')}` : ''}</span>${x.d.map(i => `<button class="drop ${i.u ? 'u' : ''}" data-zeige="${i.id}">${icon(i, 's')}<span class="dn">${esc(i.n)}</span><span></span><span style="text-align:right">${preis(i.p)}</span></button>`).join('')}</div>`).join('')}</div>` : ''}`;
 }
 
+/* ---------- Chancing ---------- */
+// CHANCE kommt aus tools/texte/chance.py: b = Base -> moegliche Uniques, r = Chance je Unique (h Treffer aus n, sonst Schaetzung; wahrscheinlich zwischen 1 zu lo und 1 zu hi),
+// p = geschaetzte Preise weisser Bases, nein = teure Uniques, die nicht gehen.
+const CH = window.CHANCE || {b:{}, r:{}, p:{}, q:[], nein:[]}, CHHAEUFIG = "Cat O' Nine Tails";
+const chBase = new Map(Object.entries(CH.b).flatMap(([b, l]) => l.map(n => [n, b])));
+// Wert im Schnitt: Mittel aus heute und den sechs Tagen davor, nur fuer die normale Base (nicht Runeforged, nicht corrupted).
+function schnitt(i) {
+  const l = i.pl?.find(l => l.b === i.base && !l.k) || i.h; if (!l) return null;
+  const heute = VL && P.updated ? Math.round((tagMs(P.updated) - tagMs(VL.start)) / TAG) : 0, t = VL ? (VL.p[vkey(l)] || []).slice(Math.max(0, heute - 6), heute).filter(p => p > 0) : [];
+  return [...t, l.p].reduce((a, b) => a + b, 0) / (t.length + 1);
+}
+// Tablets haben bei poe.ninja einen Preis fuer weisse Stuecke. Bei den meisten anderen Bases ist er unbekannt.
+const basisPreis = b => { const l = nachName.get(b)?.pl?.find(l => l.r === 'Normal'); return l && l.v >= 10 ? l.p : CH.p[b]?.[0] ?? null; };
+const orbPreis = () => nachName.get('Orb of Chance')?.p ?? 0;
+function chRechne(b) {
+  const orb = orbPreis(), bp = S.basis[b] ?? basisPreis(b), k = orb + (bp ?? 0);
+  const l = CH.b[b].map(n => { const i = nachName.get(n), w = i ? schnitt(i) : null; return {n, i, w, r:CH.r[n], ab:w && k ? w / k : 0}; }).sort((x, y) => (y.w ?? -1) - (x.w ?? -1));
+  return {b, orb, bp, k, l, top:l[0], ab:l[0].ab};
+}
+const chListe = alle => Object.keys(CH.b).map(chRechne).filter(x => alle || x.top.w >= 10 * x.orb && x.top.w > 0).sort((a, b) => b.ab - a.ab || a.b.localeCompare(b.b));
+const glatt = n => n >= 1000 ? +n.toPrecision(2) : Math.round(n), eins = n => '1 zu ' + glatt(n).toLocaleString('de-DE');
+const abText = n => n <= 1 ? 'nie' : n < 10 ? '1 zu ' + n.toLocaleString('de-DE', {maximumFractionDigits:1}) : eins(n);
+const chText = r => !r ? 'nicht gezählt' : r.n ? r.h ? '≈ ' + eins(r.n / r.h) : 'seltener als ' + eins(Math.floor(r.lo / 100) * 100) : r.lo === r.hi ? '≈ ' + eins(r.lo) : `${eins(r.lo)} bis ${glatt(r.hi).toLocaleString('de-DE')}`;
+const chPille = r => `<span class="pill ${r ? 'schaetzung' : 'unbekannt'}" title="${!r ? 'Niemand hat das öffentlich gezählt' : r.n ? `${r.h || 'Kein'} Treffer in ${r.n.toLocaleString('de-DE')} gezählten Versuchen` : 'Schätzung der Community'}">${chText(r)}</span>`;
+function chUrteil(x) {
+  const r = x.top.r, p = (k, t, h) => `<span class="pill ${k}" title="${h}">${t}</span>`, haeufig = CH.r[CHHAEUFIG];
+  if (x.ab <= 1) return p('schlecht', 'Lohnt sich nie', 'Selbst ein sicherer Treffer wäre weniger wert als der Versuch.');
+  if (r) return x.ab < r.lo ? p('schlecht', 'Lohnt sich nicht', 'Die Chance ist auch im günstigsten Fall zu klein.') : r.hi && x.ab > r.hi ? p('gut', 'Lohnt sich im Schnitt', 'Der Wert reicht auch im ungünstigsten Fall.') : p('glueck', 'Offen, zu wenige Tests', 'Mit den bisherigen Tests lässt sich nicht sagen, ob es sich rechnet.');
+  return haeufig && x.ab < haeufig.n / haeufig.h ? p('schlecht', 'Lohnt sich kaum', `Selbst das häufige ${esc(CHHAEUFIG)} kam nur in 1 von ${Math.round(haeufig.n / haeufig.h)} Versuchen.`) : '';
+}
+function chDetail(x) {
+  const r = x.top.r, gut = x.l.filter(u => u.w > x.k), summe = gut.reduce((s, u) => s + u.w, 0) / x.k, quellen = [...new Map(x.l.flatMap(u => u.r?.q || []).map(q => [q.url, q])).values()];
+  const mind = (n, v) => (1 - (1 - 1 / v) ** n) * 100, pz = q => q < 1 ? '< 1 %' : q > 99 ? '> 99 %' : Math.round(q) + ' %';
+  // Chance auf mindestens einen Treffer: mit dem Messwert, bei reinen Schaetzungen als Spanne, ohne Treffer als Obergrenze.
+  const treffer = n => !r ? '' : r.n && !r.h ? (mind(n, r.lo) < 1 ? 'unter 1 %' : 'höchstens ' + pz(mind(n, r.lo))) : r.n ? pz(mind(n, r.n / r.h)) : r.lo === r.hi ? pz(mind(n, r.lo)) : `${pz(mind(n, r.hi))} bis ${pz(mind(n, r.lo))}`;
+  const netto = x.l.some(u => u.r?.h) && r?.n && r.h ? x.l.reduce((s, u) => s + (u.r?.h ? u.r.h / u.r.n * (u.w ?? 0) : 0), 0) - x.k : null;
+  return `<div class="rd"><div><div class="cdz kopf"><span></span><span>Mögliches Unique</span><span class="r">Wert im Schnitt</span><span class="r">Lohnt sich ab</span><span class="r">Chance</span></div>
+    ${x.l.map(u => `<div class="cdz u">${u.i ? icon(u.i, 's') : '<span class="icon s">?</span>'}<button class="nm name" data-zeige="${u.i?.id || ''}">${esc(u.n)}</button><span class="r">${geld(u.w)}${u.i ? unsicher(u.i) : ''}</span><span class="r" data-v="Lohnt sich ${u.ab > 1 ? 'ab ' : ''}">${abText(u.ab)}</span><span class="r">${chPille(u.r)}</span></div>`).join('')}
+    ${gut.length > 1 ? `<p class="small muted" style="margin-top:8px">Diese Base hat ${gut.length} Uniques, die mehr wert sind als ein Versuch. Wären sie gleich häufig, müsste jedes davon in 1 von ${glatt(summe).toLocaleString('de-DE')} Versuchen kommen.</p>` : ''}
+    <h4>Was kostet das?</h4><div class="cvz kopf"><span>Versuche</span><span class="r">Kosten</span><span class="r">${r ? `Chance auf mindestens 1× ${esc(x.top.n)}` : ''}</span></div>
+    ${[10, 100, 500, 1000].map(n => `<div class="cvz"><span>${n.toLocaleString('de-DE')}</span><span class="r">${geld(n * x.k)}</span><span class="r">${treffer(n)}</span></div>`).join('')}</div>
+    <div><h4>Preis der weißen Base</h4><label class="cbl small">In Divine <input type="text" inputmode="decimal" class="eigen ${S.basis[x.b] != null ? 'gesetzt' : ''}" data-basis="${esc(x.b)}" value="${S.basis[x.b] != null ? String(S.basis[x.b]).replace('.', ',') : ''}" placeholder="${x.bp && S.basis[x.b] == null ? genau(x.bp) : basisPreis(x.b) ? genau(basisPreis(x.b)) : '0'}" aria-label="Eigener Preis für weiße ${esc(x.b)} in Divine"></label>
+    <p class="small">${S.basis[x.b] != null ? 'Dein eigener Preis. Leere das Feld, um ihn zu löschen.' : CH.p[x.b] ? esc(CH.p[x.b][1]) : basisPreis(x.b) != null ? 'Aktueller Preis von poe.ninja für weiße Stücke.' : 'Kein Preis bekannt. Gerechnet wird, als hättest du die Base selbst gefunden. Kaufst du sie, trage den Preis hier ein.'}</p>
+    ${netto == null ? '' : `<h4>Nach den gezählten Tests</h4><p class="small">Ein Versuch bringt im Schnitt ${betrag(netto, true)}. Bei so wenigen Treffern kann der echte Wert deutlich abweichen: Wahrscheinlich liegt die Chance zwischen ${eins(r.lo)} und ${eins(r.hi)}.</p>`}
+    ${x.l.some(u => u.r) ? `<h4>Woher die Chancen kommen</h4><ul class="small">${x.l.filter(u => u.r).map(u => `<li><b>${esc(u.n)}:</b> ${u.r.n ? `${u.r.h || 'Kein'} Treffer in ${u.r.n.toLocaleString('de-DE')} Versuchen. ` : ''}${esc(u.r.t)}</li>`).join('')}</ul>${quellen.length ? `<p class="small muted">Quellen: ${quellen.map(link).join(' · ')}</p>` : ''}` : '<h4>Chance</h4><p class="small">Für diese Base haben wir keine gezählten Tests gefunden. Als grobe Regel nennt ein Guide für nicht ganz so seltene Uniques Dutzende bis Hunderte Versuche.</p>'}</div></div>`;
+}
+function zeichneChance() {
+  const l = chListe(S.chAlle), orb = orbPreis(), oc = nachName.get('Omen of Chance')?.p, oa = nachName.get('Omen of the Ancients')?.p, n0 = chListe(false).length, eigen = Object.keys(S.basis).length;
+  const solo = oc == null ? [] : chListe(true).filter(x => x.l.length === 1 && x.top.w > oc + x.k);
+  $('#chance').innerHTML = `<div class="rkopf"><div><h2>Welche Base lohnt sich zum Chancen?</h2><p class="small muted">Ein Orb of Chance (${preis(orb)}) macht aus einem weißen Item ein Unique mit derselben Base oder zerstört es. Die echten Chancen verrät GGG nicht. Deshalb steht hier, was Spieler gezählt haben und wie oft es klappen müsste, damit du im Schnitt keinen Verlust machst.</p></div>
+    <span class="seg" role="group" aria-label="Auswahl der Bases">${[[0, `Interessante (${n0})`], [1, `Alle (${Object.keys(CH.b).length})`]].map(([k, t]) => `<button data-challe="${k}" aria-pressed="${!!k === S.chAlle}">${t}</button>`).join('')}</span></div>
+    <div class="rz cz kopf"><span>Weiße Base und bestes Unique</span><span class="r" title="Mittel der letzten 7 Tage">Wert im Schnitt</span><span class="r" title="Orb of Chance und weiße Base">Ein Versuch kostet</span><span class="r">Lohnt sich ab</span><span class="r">Bekannte Chance</span><span></span></div>
+    ${l.map(x => { const auf = S.cauf.has(x.b), t = x.top; return `<div class="rz cz klick ${auf ? 'auf' : ''}" data-cbase="${esc(x.b)}"><span class="cb u">${t.i ? icon(t.i, 's') : '<span class="icon s">?</span>'}<span><button class="nm" aria-expanded="${auf}">${esc(x.b)}</button><br><span class="small name">${esc(t.n)}</span>${x.l.length > 1 ? ` <span class="small muted">+ ${x.l.length - 1} ${x.l.length === 2 ? 'weiteres' : 'weitere'}</span>` : ''}</span></span><span class="r"><i>Wert im Schnitt</i>${geld(t.w)}${t.i ? unsicher(t.i) : ''}</span><span class="r"><i>Ein Versuch</i>${geld(x.k)}${x.bp == null ? '<small class="muted">ohne Base</small>' : ''}</span><span class="r"><i>Lohnt sich ab</i>${abText(x.ab)}</span><span class="r"><i>Bekannte Chance</i>${chPille(t.r)}</span><span>${chUrteil(x)}</span></div>${auf ? chDetail(x) : ''}`; }).join('')}
+    <p class="small muted">„Lohnt sich ab 1 zu 200“ heißt: Klappt es seltener als einmal in 200 Versuchen, machst du im Schnitt Verlust. „Ohne Base“ heißt: Der Preis der weißen Base ist unbekannt, du kannst ihn in den Details eintragen. ${S.chAlle ? '' : 'Interessant ist eine Base, wenn ihr bestes Unique mindestens so viel wert ist wie 10 Orbs. '}Die Preise gelten für normale Würfe, gute Stücke bringen mehr.${eigen ? ` <button class="btn klein" style="margin:0 0 0 8px" data-basisweg="1">Eigene Base-Preise löschen (${eigen})</button>` : ''}</p>
+    <div class="cinfo"><div class="card"><h2>Gut zu wissen</h2><ul class="small"><li>Die Base muss weiß und darf nicht corrupted sein. Magic und Rare gehen nicht.</li><li>Kommt die Meldung „Item cannot increase in rarity“, hat die Base kein Unique, das der Orb machen darf.</li><li>Ob das Item Level zählt, ist strittig. Mit Bases aus deinen Maps bist du auf der sicheren Seite.</li><li>Seit Patch 0.5.0 gehen auch Tablets.</li><li>Willst du ein bestimmtes teures Unique, ist Kaufen fast immer günstiger. Auch Orbs und gefragte weiße Bases lassen sich verkaufen.</li></ul>
+      <h2>Mit Omen</h2><ul class="small"><li><b>Omen of Chance</b> (${preis(oc)}): Das Item wird nicht zerstört. In 266 gezählten Versuchen auf Utility Belts wurde daraus jedes Mal ein ${esc(CHHAEUFIG)}, nie ein Mageblood. ${solo.length ? `Rechnen könnte es sich nur bei Bases mit einem einzigen möglichen Unique, das mehr wert ist als das Omen, zurzeit: ${solo.map(x => esc(x.b)).join(', ')}. Dass immer ein Unique herauskommt, verspricht der Spieltext aber nicht.` : 'Zurzeit ist es teurer als jedes Unique, das allein auf seiner Base sitzt, und lohnt sich deshalb nirgends.'}</li><li><b>Omen of the Ancients</b> (${preis(oa)}): Du bekommst sicher ein zufälliges Unique derselben Item Class, die Base ist dabei egal. In 1.288 gezählten Versuchen mit Belts kam weder Mageblood noch Headhunter.</li></ul></div>
+      <div class="card"><h2>Das geht nicht</h2><p class="small muted">Boss- und Liga-Drops kann der Orb nicht machen. Spare dir hier die Orbs:</p>${CH.nein.map(([n, t, s]) => { const i = nachName.get(n); return `<button class="drop cnein u" data-zeige="${i.id}">${icon(i, 's')}<span><span class="dn">${esc(n)}</span> <span class="small muted">${esc(i.base)}</span><br><span class="small">${esc(t)}${s ? ' <span class="warn">ExileDB führt es trotzdem als möglich.</span>' : ''}</span></span><span style="text-align:right">${preis(i.p)}</span></button>`; }).join('')}</div></div>
+    <p class="small muted">Quellen: ${CH.q.map(link).join(' · ')}</p>`;
+}
+
 /* ---------- Merkliste ---------- */
 // S.merk: je gemerktem Item der Preis und Tag beim Merken (p, t) und der Wunschpreis (z) mit Richtung (r: u = darunter, o = darueber).
 function merkAbgleich() {
@@ -620,6 +689,9 @@ document.addEventListener('change', e => {
   if (d.eigen) { const v = liesZahl(e.target.value); if (v == null) delete S.eigen[d.eigen]; else S.eigen[d.eigen] = v; merke('eigen', S.eigen);
     // Erst neu zeichnen, wenn der Fokus gewechselt hat, und ihn dann wiederherstellen.
     setTimeout(() => { const f = document.activeElement?.dataset?.eigen; zeichneRechner(); if (f) [...document.querySelectorAll('[data-eigen]')].find(x => x.dataset.eigen === f)?.focus({preventScroll:true}); }); }
+  if (d.basis) { const v = /^\s*0+([.,]0*)?\s*$/.test(e.target.value) ? 0 : liesZahl(e.target.value); if (v == null) delete S.basis[d.basis]; else S.basis[d.basis] = v; merke('basis', S.basis);
+    setTimeout(() => { const f = document.activeElement?.dataset?.basis; zeichneChance(); if (f) [...document.querySelectorAll('[data-basis]')].find(x => x.dataset.basis === f)?.focus({preventScroll:true});
+      [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === d.basis)?.scrollIntoView({block:'nearest'}); }); }   // die Zeile kann durch den neuen Preis wandern
   if (d.wunsch) { const v = liesZahl(e.target.value), i = nachId.get(d.wunsch), m = S.merk[d.wunsch] ??= {}; if (v == null) { delete m.z; delete m.r; } else { m.z = v; m.r = i.p != null && v > i.p ? 'o' : 'u'; } merke('merk', S.merk);
     const alt = e.target.closest('.merk'), t = document.createElement('template'); t.innerHTML = merkZeile(i); setTimeout(() => alt.replaceWith(t.content.firstChild)); }
 });
@@ -684,6 +756,10 @@ document.addEventListener('click', e => {
   if (d.mech) { leeren(); S.tags.add(d.mech); zeichne(true); return scrollTo(0, 0); }
   if (d.zeige) { const von = S.tab; leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = von === 'alle' ? null : von; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value; suche(); zeichne(true); return scrollTo(0, 0); }
   if (d.rechner) { leeren(); S.rauf.clear(); S.rauf.add(d.rechner); S.vorher = null; setzeTab('rechner'); zeichne(true); return $(`#rechner [data-rboss="${d.rechner}"]`)?.scrollIntoView({block:'center'}); }
+  if (d.chance) { leeren(); S.cauf.clear(); S.cauf.add(d.chance); S.vorher = null; if (!chListe(false).some(x => x.b === d.chance)) S.chAlle = true; setzeTab('chance'); zeichne(true); return [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === d.chance)?.scrollIntoView({block:'center'}); }
+  if (d.challe) { S.chAlle = d.challe === '1'; zeichneChance(); return $(`#chance [data-challe="${d.challe}"]`).focus({preventScroll:true}); }
+  if (d.basisweg) { S.basis = {}; merke('basis', S.basis); return zeichneChance(); }
+  const cb = e.target.closest('[data-cbase]'); if (cb && !getSelection().toString()) { const k = cb.dataset.cbase; S.cauf.has(k) ? S.cauf.delete(k) : S.cauf.add(k); zeichneChance(); return b && [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === k)?.querySelector('.nm').focus({preventScroll:true}); }
   if (d.kills) { S.kills = +d.kills; merke('kills', S.kills); zeichneRechner(); return $(`#rechner [data-kills="${d.kills}"]`).focus({preventScroll:true}); }
   if (d.eigenweg) { S.eigen = {}; merke('eigen', S.eigen); return zeichneRechner(); }
   if (d.ueber) { S.ueber = !S.ueber; merke('ueber', S.ueber); zeichneUeber(); return $('#ueber [data-ueber]').focus({preventScroll:true}); }
@@ -741,7 +817,7 @@ $('#stand').innerHTML = std == null ? `<span class="warn">Keine Preise geladen. 
 if (innerWidth > 900 && lies('filterauf', false)) filterAuf(true);
 merkAbgleich(); ausAdresse(); zeichne();
 // Erst die Seite zeigen, dann den Verlauf fuer den Ueberblick nachladen.
-vlDaten().then(v => { VL = v || false; zeichneUeber(); if (S.tab === 'rechner' && !document.activeElement?.dataset?.eigen) zeichneRechner(); });
+vlDaten().then(v => { VL = v || false; zeichneUeber(); if (S.tab === 'rechner' && !document.activeElement?.dataset?.eigen) zeichneRechner(); if (S.tab === 'chance' && !document.activeElement?.dataset?.basis) zeichneChance(); });
 </script>
 </body>
 </html>
