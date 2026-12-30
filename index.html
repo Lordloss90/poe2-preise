@@ -41,7 +41,7 @@ input[type=search], input[type=text], select { background:var(--panel2); border:
 .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; display:grid; gap:10px; } .panel[hidden] { display:none; } .tagrow > .pl { width:auto; margin-left:18px; }
 .tags { display:grid; gap:8px; } .tags:empty { display:none; }
 .tagrow { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-.tagrow > span { width:74px; color:var(--muted); font-size:13px; }
+.tagrow > span { width:74px; color:var(--muted); font-size:13px; } .tagrow > .chipf { width:auto; }
 .chip { background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:1px 10px; font-size:13px; color:#cfcac0; }
 .kacheln { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; } .kacheln:empty { display:none; }
 .kachel { flex:1 0 auto; display:flex; align-items:center; gap:8px; text-align:left; white-space:nowrap; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 12px 4px 8px; min-height:42px; }
@@ -50,6 +50,10 @@ input[type=search], input[type=text], select { background:var(--panel2); border:
 .kachel[aria-pressed=true] { background:#3a301c; border-color:var(--gold); color:var(--gold); }
 .chip:hover { border-color:#5a6070; }
 .chip[aria-pressed=true] { background:#3a301c; border-color:var(--gold); color:var(--gold); }
+.chipf { display:inline-flex; } .chipf .chip { border-radius:999px 0 0 999px; padding-right:7px; } .chipf .tf { background:var(--panel2); border:1px solid var(--line); border-left:0; border-radius:0 999px 999px 0; padding:0 8px 0 6px; font-size:13px; line-height:1; color:#666d7c; }
+.chipf .tf:hover, .chipf .tf[aria-pressed=true] { color:var(--gold); } .chip:disabled { opacity:.45; cursor:default; border-color:var(--line); }
+.tagfav { margin-top:10px; } .tagfav[hidden], .ingame[hidden] { display:none; }
+.ingame { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; background:var(--panel); border:1px solid #6b5730; border-radius:10px; padding:9px 14px; margin-top:10px; } .ingame p { margin:0; } .ingame p + p { margin-top:3px; } .ingame .zu { background:none; border:0; padding:0 4px; font-size:20px; line-height:1.2; color:var(--muted); } .ingame .zu:hover { color:var(--text); }
 .chip i { font-style:normal; opacity:.6; font-size:12px; margin-left:3px; }
 .info { display:flex; gap:6px 8px; flex-wrap:wrap; align-items:center; min-height:34px; margin:8px 0; } #anzahl { margin-right:6px; }
 .aktiv { display:contents; } .info .btn { padding:3px 10px; font-size:13px; margin-left:auto; } .korr { flex-basis:100%; }
@@ -121,7 +125,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 .ubz { display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:0 8px; align-items:center; width:100%; min-height:40px; background:none; border:0; border-top:1px solid #22252c; padding:3px 0; text-align:left; font-size:14px; }
 .ubz:hover .ubn { color:var(--gold); } .ubz img:not(.cur) { width:28px; height:28px; object-fit:contain; } .ubn { overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.25; } .ubz > span:last-child { text-align:right; line-height:1.3; } .ubz small { display:block; font-size:12px; } .ubz .p { font-weight:400; color:var(--muted); }
 /* Boss-Rechner */
-.rechnen #mehr, .rechnen #gruppe, .rechnen #sort, .rechnen #ansicht, .rechnen .panel, .rechnen .kacheln, .rechnen .info, .rechnen #liste, .rechnen #boss-bereich { display:none; }
+.rechnen #mehr, .rechnen .tagfav, .rechnen #gruppe, .rechnen #sort, .rechnen #ansicht, .rechnen .panel, .rechnen .kacheln, .rechnen .info, .rechnen #liste, .rechnen #boss-bereich { display:none; }
 .rkopf { display:flex; justify-content:space-between; align-items:end; gap:8px 24px; flex-wrap:wrap; margin:14px 0 10px; } .rkopf h2 { margin:0 0 4px; } .rkopf p { margin:0; max-width:760px; }
 .rz { display:grid; grid-template-columns:minmax(200px,1.6fr) repeat(4,minmax(90px,1fr)) 190px; gap:12px; align-items:center; padding:9px 10px; border-bottom:1px solid #22252c; }
 .rz.kopf { color:var(--muted); font-size:13px; padding:4px 10px; } .rz .r { text-align:right; } .rz.klick { cursor:pointer; } .rz.klick:hover, .rz.auf { background:var(--panel); } .rz i { display:none; } .rz .nm { font-weight:650; }
@@ -145,7 +149,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   nav { margin-top:6px; } nav button { flex:none; white-space:nowrap; padding:9px 12px; } nav button[aria-selected=true] { margin-bottom:0; } .kachel { flex:none; min-height:44px; }
   input[type=search], input[type=text], select { font-size:16px; } .controls { padding:8px 0; gap:8px; } #q { flex-basis:0; } .controls .btn, #q { min-height:42px; }
   .cg { display:none; } .filterauf .cg { display:flex; flex-basis:100%; } .filterauf .controls { position:static; } .cg select { flex:1 1 100%; } .panel select { flex:1 1 100%; }
-  .chip { padding:5px 12px; } .tagrow > span, .tagrow > .pl { width:100%; margin-left:0; }
+  #einf { display:none; } .chip { padding:5px 12px; } .chipf .tf { padding:0 12px 0 8px; font-size:15px; } .tagfav { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:10px -14px 0; padding:0 14px; } .tagfav::-webkit-scrollbar { display:none; } .tagfav > * { flex:none; } .tagrow > span, .tagrow > .pl { width:100%; margin-left:0; } .tagrow > .chipf, .tagfav > span:first-child { width:auto; }
   .row { grid-template-columns:34px 52px minmax(0,1fr) auto; gap:0 10px; padding:8px 0; } .row .wo, .row .dr, .row.kopf, .row .tr svg { display:none; }
   .row > * { grid-row:1/3; } .row .r { grid-row:1; align-self:end; } .row .tr { grid-row:2; align-self:start; } .row .tr:empty { display:none; } .row .tr:empty, .row .r:has(+ .tr:empty) { grid-row:1/3; align-self:center; }
   .row:not(.auf) .rt { display:none; } .stern { padding:12px 6px; } .row > .merk { grid-row:3; grid-column:1/-1; margin:4px 0 0 6px; }
@@ -168,6 +172,7 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   <div id="liste-bereich">
     <div class="controls">
       <input type="search" id="q" placeholder="Alle Items durchsuchen…" aria-label="Alle Items durchsuchen">
+      <button class="btn" id="einf" title="Im Spiel mit der Maus auf ein Item zeigen und Strg+C drücken, dann hier klicken oder Strg+V drücken">Item einfügen</button>
       <button class="btn" id="mehr" aria-expanded="false" aria-controls="panel">Filter</button>
       <div class="cg">
         <select id="gruppe" aria-label="Kategorie"></select>
@@ -183,9 +188,11 @@ footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
       <div class="tagrow"><span>Drop</span><select id="drop" aria-label="Dropchance"></select><span class="pl">Preis</span><input type="text" class="preis" id="pmin" inputmode="decimal" placeholder="ab" aria-label="Preis ab, in Divine"> <input type="text" class="preis" id="pmax" inputmode="decimal" placeholder="bis" aria-label="Preis bis, in Divine"><b class="small" data-orb="div"></b></div>
       <div class="tags" id="tags"></div>
     </div>
+    <div class="ingame" id="ingame" role="status" hidden></div>
+    <div class="tagrow tagfav" id="tagfav" role="group" aria-label="Favoriten-Tags" hidden></div>
     <div class="kacheln" id="kacheln" role="group" aria-label="Mechanik"></div>
     <section class="ueber" id="ueber" aria-label="Überblick" hidden></section>
-    <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Merkliste bleibt.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
+    <div class="info small"><span class="muted" id="anzahl"></span><span class="aktiv" id="aktiv"></span><button class="btn" id="reset" title="Setzt Suche, Filter, Sortierung, Währung und Ansicht zurück. Merkliste und Favoriten-Tags bleiben.">↺ Zurücksetzen</button><span class="korr warn" id="korr" role="status" hidden></span></div>
     <div id="rechner" hidden></div>
     <div id="chance" hidden></div>
     <div id="boss-bereich" hidden></div>
@@ -290,7 +297,7 @@ const nachId = new Map(ITEMS.map(i => [i.id, i])), ALLETAGS = new Set(ITEMS.flat
 for (const b of BOSSE) { b.sh = ` ${norm(`${b.name} ${b.mechanik} ${b.ort}`)} `; b.st = ' '; }
 
 /* ---------- Zustand ---------- */
-const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7), kills:lies('kills',1), eigen:lies('eigen',{}), merk:lies('merk',{}), rauf:new Set(), basis:lies('basis',{}), chAlle:false, cauf:new Set(), ueber:lies('ueber',true), spanne:lies('spanne',1) };
+const S = { tab:'alle', vorher:null, q:'', gruppe:'', drop:'', min:null, max:null, sort:'pab', tags:new Set(), auf:new Set(), einheit:lies('einheit','auto'), ansicht:lies('ansicht','tabelle'), fav:new Set(lies('fav',[])), zeitraum:lies('zeitraum',7), kills:lies('kills',1), eigen:lies('eigen',{}), merk:lies('merk',{}), rauf:new Set(), basis:lies('basis',{}), chAlle:false, cauf:new Set(), ueber:lies('ueber',true), spanne:lies('spanne',1), tagfav:lies('tagfav',[]).filter(t => ALLETAGS.has(t)), spiel:null };
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'craft';
 
 /* ---------- Darstellung ---------- */
@@ -500,7 +507,7 @@ function zeichne(neuerSchritt) {
   $('#gruppe').innerHTML = '<option value="">Alle Kategorien</option>' + gr.map(g => `<option ${g === S.gruppe ? 'selected' : ''}>${esc(g)}</option>`).join('');
   treffer = basis.filter(i => (!S.gruppe || i.g === S.gruppe) && passt(i)).sort((a, b) => rang(b) - rang(a) || SORT[S.sort](a, b) || a.n.localeCompare(b.n));
   trenner = S.q ? treffer.findIndex(i => i.tq === 1) : -1;
-  zeichneTags(basis); zeichneAktiv();
+  zeichneTags(basis); zeichneAktiv(); zeichneSpiel();
   // Reiter Bosse: gleiche Filter wie ueberall, darunter erst die Bosse und bei aktivem Filter auch die Items.
   $('#liste-bereich').classList.toggle('rechnen', S.tab === 'rechner' || S.tab === 'chance'); $('#rechner').hidden = S.tab !== 'rechner'; $('#chance').hidden = S.tab !== 'chance'; zeichneUeber();
   if (S.tab === 'rechner' || S.tab === 'chance') { S.tab === 'chance' ? zeichneChance() : zeichneRechner(); $('#liste').innerHTML = ''; gezeigt = treffer.length; adresse(neuerSchritt); return insBild($('#nav'), '[aria-selected=true]'); }
@@ -522,9 +529,13 @@ function mehr() {
 function zeichneTags(basis) {
   const z = {}; for (const i of treffer) for (const t of i.tags) z[t] = (z[t] || 0) + 1;
   const alle = new Set(basis.flatMap(i => i.tags)), bossTags = BOSSTAGS;
+  const chip = t => { const f = S.tagfav.includes(t), n = z[t] || 0, hilfe = f ? 'Aus den Favoriten nehmen' : 'Als Favorit speichern';
+    return `<span class="chipf"><button class="chip" data-tag="${esc(t)}" aria-pressed="${S.tags.has(t)}" ${n || S.tags.has(t) ? '' : 'disabled'}>${esc(t)}<i>${n}</i></button><button class="tf" data-tagfav="${esc(t)}" aria-pressed="${f}" aria-label="${esc(t)}: ${hilfe}" title="${hilfe}">★</button></span>`; };
+  // Favoriten bleiben immer stehen, auch wenn sie gerade keinen Treffer haben.
+  $('#tagfav').hidden = !S.tagfav.length; $('#tagfav').innerHTML = '<span>Favoriten</span>' + S.tagfav.map(chip).join('');
   const reihe = (n, l, max = 99) => { l = l.filter(t => alle.has(t) && (z[t] || S.tags.has(t))); const top = new Set([...l].sort((a, b) => (z[b] || 0) - (z[a] || 0)).slice(0, max)), mehr = l.length - top.size;
     if (mehr > 0 && !S.alleTags) l = l.filter(t => top.has(t) || S.tags.has(t));
-    return l.length ? `<div class="tagrow"><span>${n}</span>${l.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${S.tags.has(t)}">${esc(t)}<i>${z[t] || 0}</i></button>`).join('')}${mehr > 0 ? `<button class="chip" data-mehr="1" aria-expanded="${!!S.alleTags}">${S.alleTags ? 'Weniger' : 'Alle Tags zeigen'}</button>` : ''}</div>` : ''; };
+    return l.length ? `<div class="tagrow"><span>${n}</span>${l.map(chip).join('')}${mehr > 0 ? `<button class="chip" data-mehr="1" aria-expanded="${!!S.alleTags}">${S.alleTags ? 'Weniger' : 'Alle Tags zeigen'}</button>` : ''}</div>` : ''; };
   const rest = [...alle].filter(t => !MECH.includes(t) && !bossTags.has(t)).sort();
   // Kacheln bleiben immer stehen, es ist hoechstens eine Mechanik gewaehlt. Gibt es mit den uebrigen Tags keinen Treffer, gilt nur die Kachel.
   const uebrig = [...S.tags].filter(t => !MECH.includes(t)), frei = {}, mit = {};
@@ -738,6 +749,61 @@ function ausAdresse() {
 }
 addEventListener('popstate', () => { ausAdresse(); zeichne(); });
 
+/* ---------- Item aus dem Spiel einfuegen ---------- */
+// Strg+C im Spiel kopiert den Item-Text: "Rarity: ...", darunter Name und Base, danach Abschnitte mit --------. Geht auf Englisch und Deutsch.
+const SELTEN = {unique:'u', einzigartig:'u', rare:'r', selten:'r', magic:'m', magisch:'m', normal:'n'}, SELTENPREIS = {n:'Normal', m:'Magic', r:'Rare'};
+const nachNorm = new Map([...Object.entries(window.DE || {}).map(([d, e]) => [norm(d), nachName.get(e)]), ...ITEMS.map(i => [i.sn, i])]);
+function spielText(t) {
+  const z = String(t).trim().split(/\r?\n/).map(x => x.trim()), k = z.findIndex(x => /^(Rarity|Seltenheit):/.test(x)); if (k < 0 || k > 2) return null;
+  const teile = [[]]; for (const x of z.slice(k + 1)) x.startsWith('-----') ? teile.push([]) : x && teile.at(-1).push(x);
+  if (/^(You cannot use|Ihr könnt|Du kannst)/.test(teile[0][0])) teile.shift();   // Hinweis steht vor dem Namen
+  const [name, base = ''] = teile[0] || []; if (!name) return null;
+  const feld = r => z.map(x => x.match(r)).find(Boolean)?.[1];
+  return {r:SELTEN[z[k].split(':')[1].trim().toLowerCase()] || '', name:name.replace(/^(Superior|Exceptional) /, ''), base, stapel:+(feld(/^(?:Stack Size|Stapelgröße): ([\d.,]+)/) || '1').replace(/\D/g, ''),
+    stufe:feld(/^(?:Level|Stufe): (\d+)/), corrupted:z.some(x => /^((Twice )?Corrupted|Verderbt|Korrumpiert)$/.test(x)), offen:z.some(x => /^(Unidentified|Nicht identifiziert)$/.test(x))};
+}
+const meldung = html => { S.spiel = {tab:S.tab, q:S.q, html:() => `<p>${html}</p>`}; zeichneSpiel(); if ($('#ingame').getBoundingClientRect().top < 0) scrollTo(0, 0); };
+// Der Hinweis gehoert zu genau dieser Ansicht und verschwindet mit der naechsten Suche oder einem anderen Reiter.
+function zeichneSpiel() {
+  const el = $('#ingame'), x = S.spiel; el.hidden = !(x && x.tab === S.tab && x.q === S.q);
+  el.innerHTML = el.hidden ? '' : `<div>${x.html()}</div><button class="zu" data-spielzu="1" aria-label="Hinweis schließen">×</button>`;
+}
+function zeige(suchtext, id, html) {
+  const von = S.tab; clearTimeout(warte); leeren(); S.auf.clear(); if (id) S.auf.add(id); S.vorher = von === 'alle' ? null : von; setzeTab('alle');
+  S.q = $('#q').value = suchtext; suche(); S.spiel = html ? {tab:'alle', q:S.q, html} : null; zeichne(true); scrollTo(0, 0);
+}
+function zeigeChance(base, html) {
+  clearTimeout(warte); leeren(); S.cauf.clear(); S.cauf.add(base); S.vorher = null; if (!chListe(false).some(x => x.b === base)) S.chAlle = true;
+  setzeTab('chance'); S.spiel = html ? {tab:'chance', q:'', html} : null; zeichne(true); [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === base)?.scrollIntoView({block:'center'});
+}
+function ausSpiel(text) {
+  const x = spielText(text);
+  if (!x) return meldung('In der Zwischenablage ist kein Item. Zeig im Spiel mit der Maus auf ein Item, drück <b>Strg+C</b> und komm dann hierher zurück.');
+  const voll = ` ${norm(x.name + ' ' + x.base)} `, basis = (x.base || x.name).replace(RUNE, '');
+  // Rares haben einen Zufallsnamen und Magic-Items Zusaetze im Namen: dort zaehlt nur, ob ein Tablet oder Waystone drinsteckt.
+  let i = x.r === 'r' || x.r === 'm' ? [...nachNorm].filter(([n, i]) => /^(Tablets|Waystones)$/.test(i.g) && voll.includes(` ${n} `)).sort((a, b) => b[0].length - a[0].length)[0]?.[1]
+    : nachNorm.get(norm(x.name)) || (x.stufe && (nachNorm.get(norm(`${x.name} (Level ${x.stufe})`)) || nachNorm.get(norm(`${x.name} (Stufe ${x.stufe})`)))) || null;
+  const passend = !i && x.r === 'u' && !x.base ? ITEMS.filter(i => i.u && i.base && norm(i.base) === norm(basis)) : [], einziges = passend.length === 1;
+  if (passend.length > 1) return zeige(passend[0].base, null, () => `<p><b>${esc(x.name)}</b> ist noch nicht identifiziert. Auf dieser Base gibt es ${passend.length} Uniques, sie stehen in der Liste oben.</p>`);
+  if (einziges) i = passend[0];
+  if (i) return zeige(i.n, i.id, () => {
+    const rune = x.base.match(RUNE)?.[0].trim(), gleich = l => i.u ? norm(l.b) === norm(x.base) : l.r === SELTENPREIS[x.r], pl = i.pl || [];
+    const l = pl.find(l => gleich(l) && !!l.k === x.corrupted) || pl.find(gleich) || (rune ? null : i.h), art = i.u ? rune : l?.r, h = [];
+    if (einziges) h.push('Noch nicht identifiziert. Auf dieser Base kennen wir nur dieses Unique.');
+    if (rune && !l) h.push(`Für die Variante ${rune} gibt es gerade keinen Preis.`);
+    if (x.corrupted && l && !l.k) h.push('Deins ist corrupted, der Preis gilt für Stücke ohne Corruption.');
+    if (l && !handel(l) && l.v < 10) h.push('Wenige Angebote, der Preis ist unsicher.');
+    if (i.u && l) h.push('Der Preis ist ein Mittelwert, deine Rolls sind nicht eingerechnet.');
+    return `<p>Aus dem Spiel: <b>${esc(i.n)}</b>${art ? ` (${esc(art)})` : ''} ${preis(l?.p)}${x.stapel > 1 && l ? ` · ${x.stapel.toLocaleString('de-DE')} Stück zusammen ${preis(l.p * x.stapel)}` : ''}</p>${h.length ? `<p class="small muted">${h.join(' ')}</p>` : ''}`;
+  });
+  const weiss = x.r === 'n' && Object.keys(CH.b).find(b => norm(b) === norm(x.name));
+  if (weiss) return zeigeChance(weiss, () => `<p>Aus dem Spiel: weiße Base <b>${esc(weiss)}</b>. ${x.corrupted ? 'Sie ist corrupted, darum geht kein Orb of Chance mehr.' : 'Das kann ein Orb of Chance daraus machen:'}</p>`);
+  meldung(/^(n|m|r)$/.test(x.r) ? `<b>${esc(x.name)}</b>: Für normale, magische und seltene Ausrüstung gibt es hier keine Preise, die hängen von den Modifiern ab.`
+    : `<b>${esc(x.name)}</b> steht nicht in der Liste.${/^Seltenheit:/m.test(text) ? ' Uniques und Support Gems erkennt die Seite nur, wenn das Spiel auf Englisch läuft.' : ''}`);
+}
+// Strg+V geht ueberall auf der Seite. Anderer Text landet wie gewohnt im Eingabefeld.
+document.addEventListener('paste', e => { const t = e.clipboardData?.getData('text') || ''; if (spielText(t)) { e.preventDefault(); ausSpiel(t); } });
+
 /* ---------- Bedienung ---------- */
 function filterAuf(an) { $('#panel').hidden = !an; $('#mehr').setAttribute('aria-expanded', an); $('#liste-bereich').classList.toggle('filterauf', an); }
 function setzeTab(t) { S.tab = t; S.gruppe = ''; }
@@ -752,11 +818,15 @@ document.addEventListener('click', e => {
     b.setAttribute('aria-pressed', S.fav.has(d.stern)); $('#nav [data-tab=fav] .z').textContent = ITEMS.filter(i => S.fav.has(i.id) && passt(i)).length; return; }
   if (d.mehr) { S.alleTags = !S.alleTags; return zeichne(); }
   if (d.kachel) { const an = S.tags.has(d.kachel); for (const t of [...S.tags]) if (MECH.includes(t) || (d.allein && !an)) S.tags.delete(t); if (!an) S.tags.add(d.kachel); return zeichne(true); }
+  if (d.tagfav) { const t = d.tagfav, wo = b.closest('#tagfav, #tags'); S.tagfav = S.tagfav.includes(t) ? S.tagfav.filter(x => x !== t) : [...S.tagfav, t]; merke('tagfav', S.tagfav); zeichneTags(ITEMS.filter(i => imTab(i, S.tab)));
+    return [...wo.querySelectorAll('[data-tagfav]')].find(x => x.dataset.tagfav === t)?.focus({preventScroll:true}); }
+  if (b?.id === 'einf') return void (navigator.clipboard?.readText?.() ?? Promise.reject()).then(ausSpiel, () => meldung('Der Browser gibt die Zwischenablage nicht frei. Drück stattdessen Strg+V.'));
+  if (d.spielzu) { S.spiel = null; return zeichneSpiel(); }
   if (d.tag) { S.tags.has(d.tag) ? S.tags.delete(d.tag) : S.tags.add(d.tag); return zeichne(); }
   if (d.mech) { leeren(); S.tags.add(d.mech); zeichne(true); return scrollTo(0, 0); }
-  if (d.zeige) { const von = S.tab; leeren(); S.auf.clear(); S.auf.add(d.zeige); S.vorher = von === 'alle' ? null : von; setzeTab('alle'); $('#q').value = nachId.get(d.zeige).n; S.q = $('#q').value; suche(); zeichne(true); return scrollTo(0, 0); }
+  if (d.zeige) return zeige(nachId.get(d.zeige).n, d.zeige);
   if (d.rechner) { leeren(); S.rauf.clear(); S.rauf.add(d.rechner); S.vorher = null; setzeTab('rechner'); zeichne(true); return $(`#rechner [data-rboss="${d.rechner}"]`)?.scrollIntoView({block:'center'}); }
-  if (d.chance) { leeren(); S.cauf.clear(); S.cauf.add(d.chance); S.vorher = null; if (!chListe(false).some(x => x.b === d.chance)) S.chAlle = true; setzeTab('chance'); zeichne(true); return [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === d.chance)?.scrollIntoView({block:'center'}); }
+  if (d.chance) return zeigeChance(d.chance);
   if (d.challe) { S.chAlle = d.challe === '1'; zeichneChance(); return $(`#chance [data-challe="${d.challe}"]`).focus({preventScroll:true}); }
   if (d.basisweg) { S.basis = {}; merke('basis', S.basis); return zeichneChance(); }
   const cb = e.target.closest('[data-cbase]'); if (cb && !getSelection().toString()) { const k = cb.dataset.cbase; S.cauf.has(k) ? S.cauf.delete(k) : S.cauf.add(k); zeichneChance(); return b && [...document.querySelectorAll('[data-cbase]')].find(x => x.dataset.cbase === k)?.querySelector('.nm').focus({preventScroll:true}); }
